@@ -1,41 +1,49 @@
 <!DOCTYPE  html lang="en">
 <html>
 
+
 <head>
-    <!-- Basic Page Info -->
-    <meta charset="utf-8" />
+    {{-- Basic Page Information --}}
+    <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {{-- SEO --}}
-    <meta name="description" content="Sign in securely to the TradeBO Admin Portal to manage users, memberships, trading operations, reports, and system settings.">
-    <meta name="keywords" content="TradeBO Login, TradeBO Admin Login, Trading CRM Login, Trading Management System, Secure Login, Admin Portal, Membership Management, Trading Dashboard">
-    <meta name="author" content="PixelPearl Technologies LLP">
+    {{-- SEO Metadata --}}
+    <meta name="description" content="@yield('meta_description', 'Sign in securely to access your ' . config('app.name', 'Application') . ' account and manage your authorized operations.')">
+
+    <meta name="keywords" content="@yield('meta_keywords', 'Login, Secure Login, Admin Portal, Account Access, Management System')">
+
+    <meta name="author" content="{{ config('app.author', config('app.name', 'Application')) }}">
+
     <meta name="robots" content="noindex, nofollow">
 
-    <!-- Site favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('backend/assets/favicon.ico') }}" />
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('backend/assets/favicon.ico') }}" />
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/assets/favicon.ico') }}" />
+    {{-- Canonical URL --}}
+    <link rel="canonical" href="{{ url()->current() }}">
 
-    <!-- Title -->
-    <title>{{ config('app.name', 'TradeBO') }} | Login</title>
+    {{-- Site Favicon --}}
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('backend/assets/favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('backend/assets/favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/assets/favicon.ico') }}">
 
-    <!-- CSRF Token -->
+    {{-- Page Title --}}
+    <title>@yield('title', config('app.name', 'Application') . ' | Login')</title>
+
+    {{-- CSRF Protection --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="csrf-param" content="_token">
 
-    <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('/backend/assets/vendors/styles/core.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('/backend/assets/vendors/styles/icon-font.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('/backend/assets/vendors/styles/style.css') }}" />
+    {{-- CSS Assets --}}
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/core.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/icon-font.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/style.css') }}">
 
-    {{-- Toaster Message --}}
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" ></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" type="text/css">
+    {{-- jQuery --}}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    {{-- Toastr Notifications --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
-
 </head>
 
 <body class="login-page">
@@ -94,7 +102,7 @@
                                     </span>
                                 @enderror
                             </div>
-                            
+
                             <div class="input-group custom">
                                 <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" autocomplete="password" placeholder="Enter Password">
                                 <div class="input-group-append custom">

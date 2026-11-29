@@ -1,16 +1,28 @@
-{{-- Basic Page Info --}}
+
+{{-- Basic Page Information --}}
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-{{-- SEO --}}
-<meta name="description" content="TradeBO Admin Dashboard - Manage users, trading operations, memberships, reports, transactions, and system settings from a secure and powerful administration panel.">
-<meta name="keywords" content="TradeBO, TradeBO Admin, Trading CRM, Trading Management System, Admin Dashboard, Membership Management, User Management, Reports, Trading Platform, TradeBO Software">
-<meta name="author" content="PixelPearl Technologies LLP">
-<meta name="robots" content="noindex, nofollow">
+{{-- SEO: Dynamic Page Metadata --}}
+<title>@yield('title', config('app.name', 'Application'))</title>
 
-{{-- Canonical --}}
-<link rel="canonical" href="{{ url()->current() }}">
+<meta name="description" content="@yield('meta_description', config('app.name', 'Application') . ' - Manage your business operations efficiently with a secure and reliable management system.')">
+
+<meta name="keywords" content="@yield('meta_keywords', 'Business Management, Admin Dashboard, Management System, CRM, ERP, Operations Management')">
+
+<meta name="author" content="{{ config('app.author', config('app.name', 'Application')) }}">
+
+<meta name="robots" content="@yield('meta_robots', 'noindex, nofollow')">
+
+{{-- Canonical URL --}}
+<link rel="canonical" href="@yield('canonical_url', url()->current())">
+
+{{-- Open Graph Metadata --}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="@yield('og_title', trim($__env->yieldContent('title', config('app.name', 'Application'))))">
+<meta property="og:description" content="@yield('og_description', trim($__env->yieldContent('meta_description', 'Business Management System')))">
+<meta property="og:url" content="{{ url()->current() }}">
 
 {{-- Title --}}
 <title>@yield('title') | {{ config('app.name', 'TradeBO') }}</title>
@@ -45,7 +57,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link 
+<link
     href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap"
     rel="stylesheet"
 >

@@ -1,41 +1,59 @@
 <!DOCTYPE html>
 <html>
 
-<head>
-    <!-- Basic Page Info -->
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 
-    {{-- SEO --}}
-    <meta name="description" content="Create a new password for your TradeBO account to securely restore access to the TradeBO Admin Portal, trading dashboard, memberships, reports, and account management features.">
-    <meta name="keywords" content="TradeBO New Password, Create New Password, TradeBO Password Reset, Account Recovery, Secure Password Update, Trading CRM, Admin Portal, User Authentication">
-    <meta name="author" content="PixelPearl Technologies LLP">
+<head>
+    {{-- BASIC PAGE INFORMATION --}}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    {{-- SEO METADATA --}}
+    <meta name="description"
+        content="@yield('meta_description', 'Create a new password for your ' . config('app.name', 'Application') . ' account to securely restore access to your account.')">
+
+    <meta name="keywords"
+        content="@yield('meta_keywords', 'Create New Password, Password Reset, Account Recovery, Secure Password Update, User Authentication, Account Security')">
+
+    <meta name="author"
+        content="{{ config('app.author', config('app.name', 'Application')) }}">
+
     <meta name="robots" content="noindex, nofollow">
 
-    <!-- Site favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('backend/assets/favicon.ico') }}" />
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('backend/assets/favicon.ico') }}" />
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/assets/favicon.ico') }}" />
+    {{-- CANONICAL URL --}}
+    <link rel="canonical" href="@yield('canonical_url', url()->current())">
 
-    <!-- Title -->
-    <title>{{ config('app.name', 'TradeBO') }} | Reset Password</title>
+    {{-- FAVICON --}}
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="{{ asset('backend/assets/favicon.ico') }}">
 
-    <!-- CSRF Token -->
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="{{ asset('backend/assets/favicon.ico') }}">
+
+    <link rel="icon" type="image/png" sizes="16x16"
+        href="{{ asset('backend/assets/favicon.ico') }}">
+
+    {{-- PAGE TITLE --}}
+    <title>@yield('title', config('app.name', 'Application') . ' | Reset Password')</title>
+
+    {{-- CSRF TOKEN --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="csrf-param" content="_token">
 
-    <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="{{ asset('/backend/assets/vendors/styles/core.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('/backend/assets/vendors/styles/icon-font.min.css') }}" />
-    <link rel="stylesheet" type="text/css" href="{{ asset('/backend/assets/vendors/styles/style.css') }}" />
+    {{-- CSS --}}
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/core.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/icon-font.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/style.css') }}">
 
-    {{-- Toaster Message --}}
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" ></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" type="text/css">
+    {{-- JQUERY --}}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    {{-- TOASTR NOTIFICATIONS --}}
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
-    
+
 </head>
 
 <body class="login-page">

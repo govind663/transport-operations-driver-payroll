@@ -1,391 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
 
-    <!-- =========================================================
-         BASIC PAGE INFO
-    ========================================================== -->
-
+    {{-- =========================================================
+         BASIC PAGE INFORMATION
+    ========================================================== --}}
     <meta charset="utf-8">
-
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1"
-    >
+    {{-- =========================================================
+         SEO METADATA
+    ========================================================== --}}
+    <meta name="description" content="@yield('meta_description', 'Securely reset your ' . config('app.name', 'Application') . ' account password and regain access to your account.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'Password Reset, Forgot Password, Account Recovery, Secure Password Reset, Account Security')">
+    <meta name="author" content="{{ config('app.author', config('app.name', 'Application')) }}">
+    <meta name="robots" content="noindex, nofollow">
 
+    {{-- =========================================================
+         CANONICAL URL
+    ========================================================== --}}
+    <link rel="canonical" href="@yield('canonical_url', url()->current())">
 
-    <!-- =========================================================
-         SEO
-    ========================================================== -->
-
-    <meta
-        name="description"
-        content="Securely reset your Mastermind Travels account password and regain access to the Mastermind Travels Management Portal."
-    >
-
-    <meta
-        name="keywords"
-        content="Mastermind Travels Password Reset, Forgot Password, Account Recovery, Mastermind Travels Portal, Driver Portal, Admin Portal, Transportation Management"
-    >
-
-    <meta
-        name="author"
-        content="Mastermind Travels"
-    >
-
-    <meta
-        name="robots"
-        content="noindex, nofollow"
-    >
-
-
-    <!-- =========================================================
+    {{-- =========================================================
          FAVICON
-    ========================================================== -->
+    ========================================================== --}}
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('backend/assets/favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('backend/assets/favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/assets/favicon.ico') }}">
 
-    <link
-        rel="apple-touch-icon"
-        sizes="180x180"
-        href="{{ asset('backend/assets/favicon.ico') }}"
-    >
-
-    <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href="{{ asset('backend/assets/favicon.ico') }}"
-    >
-
-    <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href="{{ asset('backend/assets/favicon.ico') }}"
-    >
-
-
-    <!-- =========================================================
-         TITLE
-    ========================================================== -->
-
+    {{-- =========================================================
+         PAGE TITLE
+    ========================================================== --}}
     <title>
-        {{ config('app.name', 'Mastermind Travels') }}
-        | Reset Password
+        @yield('title', config('app.name', 'Application') . ' | Reset Password')
     </title>
 
-
-    <!-- =========================================================
-         CSRF
-    ========================================================== -->
-
-    <meta
-        name="csrf-token"
-        content="{{ csrf_token() }}"
-    >
-
-    <meta
-        name="csrf-param"
-        content="_token"
-    >
-
-
-    <!-- =========================================================
-         CSS
-    ========================================================== -->
-
-    <link
-        rel="stylesheet"
-        type="text/css"
-        href="{{ asset('/backend/assets/vendors/styles/core.css') }}"
-    >
-
-    <link
-        rel="stylesheet"
-        type="text/css"
-        href="{{ asset('/backend/assets/vendors/styles/icon-font.min.css') }}"
-    >
-
-    <link
-        rel="stylesheet"
-        type="text/css"
-        href="{{ asset('/backend/assets/vendors/styles/style.css') }}"
-    >
-
-
-    <!-- =========================================================
-         TOASTR
-    ========================================================== -->
-
-    <script
-        src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
-    ></script>
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        type="text/css"
-    >
-
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"
-    ></script>
-
-
-    <!-- =========================================================
-         MASTER MIND TRAVELS CUSTOM STYLE
-    ========================================================== -->
-
-    <style>
-
-        :root {
-            --mastermind-navy: #0b2a5b;
-            --mastermind-deep-navy: #071a3d;
-            --mastermind-gold: #c58a24;
-            --mastermind-gold-light: #e0ad45;
-            --mastermind-bg: #f4f7fb;
-            --mastermind-text: #111827;
-            --mastermind-muted: #667085;
-        }
-
-
-        body.login-page {
-            background: var(--mastermind-bg);
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | HEADER
-        |--------------------------------------------------------------------------
-        */
-
-        .login-header {
-            background: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-
-        .login-header .brand-logo img {
-            max-height: 65px;
-            width: auto;
-            object-fit: contain;
-        }
-
-
-        .login-menu ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-
-        .login-menu ul li a {
-            color: var(--mastermind-navy);
-            font-weight: 600;
-            text-decoration: none;
-            transition: .2s ease;
-        }
-
-
-        .login-menu ul li a:hover {
-            color: var(--mastermind-gold);
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | LOGIN WRAPPER
-        |--------------------------------------------------------------------------
-        */
-
-        .login-wrap {
-            min-height: calc(100vh - 80px);
-            padding: 45px 0;
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | LOGIN BOX
-        |--------------------------------------------------------------------------
-        */
-
-        .login-box {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | LOGIN TITLE
-        |--------------------------------------------------------------------------
-        */
-
-        .login-title img {
-            object-fit: contain;
-        }
-
-
-        .login-title h2 {
-            color: var(--mastermind-navy) !important;
-            font-weight: 700;
-            font-size: 27px;
-        }
-
-
-        .login-title p {
-            color: var(--mastermind-muted);
-            font-size: 14px;
-            line-height: 24px;
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | INPUT
-        |--------------------------------------------------------------------------
-        */
-
-        .custom .form-control {
-            border-color: #d9e0ea;
-            height: 52px;
-        }
-
-
-        .custom .form-control:focus {
-            border-color: var(--mastermind-navy);
-            box-shadow: 0 0 0 3px rgba(11, 42, 91, .08);
-        }
-
-
-        .input-group-text {
-            background: #ffffff;
-            border-color: #d9e0ea;
-            color: var(--mastermind-navy);
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | BUTTON
-        |--------------------------------------------------------------------------
-        */
-
-        .mastermind-btn {
-            background: var(--mastermind-navy);
-            border: 1px solid var(--mastermind-navy);
-            color: #ffffff;
-            height: 52px;
-            border-radius: 7px;
-            font-weight: 600;
-            transition: .25s ease;
-        }
-
-
-        .mastermind-btn:hover {
-            background: var(--mastermind-deep-navy);
-            border-color: var(--mastermind-deep-navy);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | LINKS
-        |--------------------------------------------------------------------------
-        */
-
-        .mastermind-link {
-            color: var(--mastermind-navy);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-
-        .mastermind-link:hover {
-            color: var(--mastermind-gold);
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | SECURITY MESSAGE
-        |--------------------------------------------------------------------------
-        */
-
-        .security-message {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid var(--mastermind-gold);
-            border-radius: 8px;
-            padding: 14px 16px;
-            margin-top: 22px;
-        }
-
-
-        .security-message p {
-            margin: 0;
-            color: #64748b;
-            font-size: 13px;
-            line-height: 22px;
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | FOOTER
-        |--------------------------------------------------------------------------
-        */
-
-        .mastermind-footer {
-            text-align: center;
-            margin-top: 25px;
-            color: #94a3b8;
-            font-size: 12px;
-            line-height: 20px;
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | MOBILE
-        |--------------------------------------------------------------------------
-        */
-
-        @media (max-width: 767px) {
-
-            .login-wrap {
-                padding: 25px 15px;
-            }
-
-            .login-header .container-fluid {
-                padding: 10px 15px;
-            }
-
-            .login-header .brand-logo img {
-                max-height: 50px;
-            }
-
-            .login-title img {
-                width: 220px !important;
-                height: auto !important;
-            }
-
-            .login-title h2 {
-                font-size: 23px;
-            }
-
-        }
-
-    </style>
+    {{-- =========================================================
+         CSRF PROTECTION
+    ========================================================== --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="csrf-param" content="_token">
+
+    {{-- =========================================================
+         CSS ASSETS
+    ========================================================== --}}
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/core.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/icon-font.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/assets/vendors/styles/style.css') }}">
+
+    {{-- =========================================================
+         JQUERY
+    ========================================================== --}}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    {{-- =========================================================
+         TOASTR NOTIFICATIONS
+    ========================================================== --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
 
 </head>
+
+
+<!-- =========================================================
+    MASTER MIND TRAVELS CUSTOM STYLE
+========================================================== -->
+<style>
+
+    :root {
+        --mastermind-navy: #0b2a5b;
+        --mastermind-deep-navy: #071a3d;
+        --mastermind-gold: #c58a24;
+        --mastermind-gold-light: #e0ad45;
+        --mastermind-bg: #f4f7fb;
+        --mastermind-text: #111827;
+        --mastermind-muted: #667085;
+    }
+
+
+    body.login-page {
+        background: var(--mastermind-bg);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | HEADER
+    |--------------------------------------------------------------------------
+    */
+
+    .login-header {
+        background: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+
+    .login-header .brand-logo img {
+        max-height: 65px;
+        width: auto;
+        object-fit: contain;
+    }
+
+
+    .login-menu ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+
+    .login-menu ul li a {
+        color: var(--mastermind-navy);
+        font-weight: 600;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+
+    .login-menu ul li a:hover {
+        color: var(--mastermind-gold);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LOGIN WRAPPER
+    |--------------------------------------------------------------------------
+    */
+
+    .login-wrap {
+        min-height: calc(100vh - 80px);
+        padding: 45px 0;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LOGIN BOX
+    |--------------------------------------------------------------------------
+    */
+
+    .login-box {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LOGIN TITLE
+    |--------------------------------------------------------------------------
+    */
+
+    .login-title img {
+        object-fit: contain;
+    }
+
+
+    .login-title h2 {
+        color: var(--mastermind-navy) !important;
+        font-weight: 700;
+        font-size: 27px;
+    }
+
+
+    .login-title p {
+        color: var(--mastermind-muted);
+        font-size: 14px;
+        line-height: 24px;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | INPUT
+    |--------------------------------------------------------------------------
+    */
+
+    .custom .form-control {
+        border-color: #d9e0ea;
+        height: 52px;
+    }
+
+
+    .custom .form-control:focus {
+        border-color: var(--mastermind-navy);
+        box-shadow: 0 0 0 3px rgba(11, 42, 91, .08);
+    }
+
+
+    .input-group-text {
+        background: #ffffff;
+        border-color: #d9e0ea;
+        color: var(--mastermind-navy);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | BUTTON
+    |--------------------------------------------------------------------------
+    */
+
+    .mastermind-btn {
+        background: var(--mastermind-navy);
+        border: 1px solid var(--mastermind-navy);
+        color: #ffffff;
+        height: 52px;
+        border-radius: 7px;
+        font-weight: 600;
+        transition: .25s ease;
+    }
+
+
+    .mastermind-btn:hover {
+        background: var(--mastermind-deep-navy);
+        border-color: var(--mastermind-deep-navy);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LINKS
+    |--------------------------------------------------------------------------
+    */
+
+    .mastermind-link {
+        color: var(--mastermind-navy);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+
+    .mastermind-link:hover {
+        color: var(--mastermind-gold);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | SECURITY MESSAGE
+    |--------------------------------------------------------------------------
+    */
+
+    .security-message {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid var(--mastermind-gold);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-top: 22px;
+    }
+
+
+    .security-message p {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 22px;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | FOOTER
+    |--------------------------------------------------------------------------
+    */
+
+    .mastermind-footer {
+        text-align: center;
+        margin-top: 25px;
+        color: #94a3b8;
+        font-size: 12px;
+        line-height: 20px;
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | MOBILE
+    |--------------------------------------------------------------------------
+    */
+
+    @media (max-width: 767px) {
+
+        .login-wrap {
+            padding: 25px 15px;
+        }
+
+        .login-header .container-fluid {
+            padding: 10px 15px;
+        }
+
+        .login-header .brand-logo img {
+            max-height: 50px;
+        }
+
+        .login-title img {
+            width: 220px !important;
+            height: auto !important;
+        }
+
+        .login-title h2 {
+            font-size: 23px;
+        }
+
+    }
+
+</style>
 
 
 <body class="login-page">

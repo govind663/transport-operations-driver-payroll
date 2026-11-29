@@ -1,45 +1,55 @@
+
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
 
 <head>
-    <!-- Basic Page Info -->
+    {{-- Basic Page Information --}}
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-    {{-- SEO --}}
-    <meta name="description" content="Verify your email address to activate your TradeBO account and securely access the TradeBO Admin Portal, trading dashboard, memberships, reports, and account features.">
-    <meta name="keywords" content="TradeBO Email Verification, Verify Email Address, TradeBO Account Verification, Email Confirmation, Secure Account Activation, Trading CRM, Admin Portal">
-    <meta name="author" content="PixelPearl Technologies LLP">
+    {{-- SEO Metadata --}}
+    <meta name="description" content="Reset your account password securely for {{ config('app.name', 'Application') }}. Follow the secure password reset link to regain access to your account.">
+    <meta name="keywords" content="Password Reset, Reset Password, Account Recovery, Secure Password Reset, Account Security">
+    <meta name="author" content="{{ config('app.author', config('app.name', 'Application')) }}">
     <meta name="robots" content="noindex, nofollow">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    {{-- Responsive Meta --}}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Responsive Meta -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    {{-- Canonical URL --}}
+    <link rel="canonical" href="{{ url()->current() }}">
 
-    <!-- Site favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('backend/assets/favicon.ico') }}" />
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('backend/assets/favicon.ico') }}" />
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/assets/favicon.ico') }}" />
+    {{-- Font Awesome --}}
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css"
+        integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
 
-    <!-- CSRF Token -->
+    {{-- Site Favicon --}}
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('backend/assets/favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('backend/assets/favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/assets/favicon.ico') }}">
+
+    {{-- CSRF Token --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="csrf-param" content="_token">
 
-    <title>{{ config('app.name', 'TradeBO') }} | Verify Your Email Address </title>
+    {{-- Page Title --}}
+    <title>{{ config('app.name', 'Application') }} | Reset Your Password</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    {{-- Google Font --}}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
+    {{-- Email Template Styles --}}
     <style type="text/css">
+
         /* ==========================
-        RESET
+           RESET
         ========================== */
+
         html,
         body {
             margin: 0;
@@ -72,8 +82,9 @@
         }
 
         /* ==========================
-        LINKS
+           LINKS
         ========================== */
+
         a {
             color: #023A85;
             text-decoration: none;
@@ -85,8 +96,9 @@
         }
 
         /* ==========================
-        TYPOGRAPHY
+           TYPOGRAPHY
         ========================== */
+
         h1,
         h2,
         h3,
@@ -108,8 +120,9 @@
         }
 
         /* ==========================
-        EMAIL CONTAINER
+           EMAIL CONTAINER
         ========================== */
+
         .container {
             width: 100%;
             max-width: 650px;
@@ -122,8 +135,9 @@
         }
 
         /* ==========================
-        HEADER
+           HEADER
         ========================== */
+
         .header {
             background: linear-gradient(135deg, #FFF8E7, #F8F1E5);
             text-align: center;
@@ -144,15 +158,17 @@
         }
 
         /* ==========================
-        BODY
+           BODY
         ========================== */
+
         .content {
             padding: 40px;
         }
 
         /* ==========================
-        BUTTON
+           BUTTON
         ========================== */
+
         .btn {
             display: inline-block;
             background: #023A85;
@@ -170,8 +186,9 @@
         }
 
         /* ==========================
-        FOOTER
+           FOOTER
         ========================== */
+
         .footer {
             background: #FAF7EF;
             padding: 25px;
@@ -186,8 +203,9 @@
         }
 
         /* ==========================
-        MOBILE
+           MOBILE
         ========================== */
+
         @media only screen and (max-width:600px) {
 
             .container {
@@ -222,19 +240,21 @@
                 text-align: center;
             }
         }
+
     </style>
 </head>
 
 <body style="margin:0;padding:0;background:#f4f7fb;font-family:'Inter',Arial,sans-serif;">
 
     <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#f4f7fb">
+
         <tr>
             <td align="center" style="padding:40px 15px;">
 
                 <table width="100%" border="0" cellspacing="0" cellpadding="0"
                     style="max-width:680px;margin:0 auto;">
 
-                    <!-- Header -->
+                    {{-- Header --}}
                     <tr>
                         <td align="center"
                             style="
@@ -243,15 +263,15 @@
                                 border-radius:18px 18px 0 0;
                             ">
 
-                            <img src="https://tradebo.net/wp-content/uploads/2026/01/tradebo-logo.png"
-                                alt="TradeBO"
-                                width="180" height="60"
-                                style="margin:0 auto 15px;">
+                            <img src="https://mastermindtravels.net/wp-content/uploads/2025/07/logo-300x88.png"
+                                alt="Mastermind Travels"
+                                width="180"
+                                style="margin:0 auto 15px;height:auto;">
 
                         </td>
                     </tr>
 
-                    <!-- Main Card -->
+                    {{-- Main Card --}}
                     <tr>
                         <td
                             style="background:#ffffff;padding:50px 45px;box-shadow:0 10px 35px rgba(0,0,0,.08);">
@@ -262,8 +282,7 @@
                                     🔐
                                 </div>
 
-                                <h2
-                                    style="margin:0;font-size:30px;font-weight:700;color:#111827;">
+                                <h2 style="margin:0;font-size:30px;font-weight:700;color:#111827;">
                                     Reset Your Password
                                 </h2>
 
@@ -277,7 +296,7 @@
                                 style="margin:30px 0 0;color:#4B5563;font-size:17px;line-height:32px;text-align:justify;">
 
                                 We received a request to reset the password associated
-                                with your <strong>TradeBO</strong> account.
+                                with your <strong>{{ config('app.name', 'Mastermind Travels') }}</strong> account.
 
                                 For your security, we never send passwords through
                                 email.
@@ -288,21 +307,24 @@
 
                             </p>
 
+                            {{-- Reset Password Button --}}
                             <table width="100%" cellpadding="0" cellspacing="0">
+
                                 <tr>
                                     <td align="center" style="padding:40px 0;">
 
                                         <a href="{{ route('admin.password.reset', ['token' => $token]) }}"
                                             style="
-                                            display:inline-block;
-                                            background:#023A85;
-                                            color:#ffffff;
-                                            padding:16px 38px;
-                                            border-radius:8px;
-                                            text-decoration:none;
-                                            font-size:16px;
-                                            font-weight:700;
-                                            letter-spacing:.5px;">
+                                                display:inline-block;
+                                                background:#023A85;
+                                                color:#ffffff;
+                                                padding:16px 38px;
+                                                border-radius:8px;
+                                                text-decoration:none;
+                                                font-size:16px;
+                                                font-weight:700;
+                                                letter-spacing:.5px;
+                                            ">
 
                                             RESET PASSWORD
 
@@ -310,18 +332,17 @@
 
                                     </td>
                                 </tr>
+
                             </table>
 
-                            <!-- Info Box -->
-
+                            {{-- Security Information --}}
                             <table width="100%" cellpadding="0" cellspacing="0"
                                 style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
 
                                 <tr>
                                     <td style="padding:25px;">
 
-                                        <h3
-                                            style="margin:0 0 18px;color:#111827;font-size:20px;">
+                                        <h3 style="margin:0 0 18px;color:#111827;font-size:20px;">
                                             🛡 Security Tips
                                         </h3>
 
@@ -332,7 +353,7 @@
 
                                             <li>Never share your password with anyone.</li>
 
-                                            <li>TradeBO will never ask for your password via email.</li>
+                                            <li>{{ config('app.name', 'Mastermind Travels') }} will never ask for your password via email.</li>
 
                                             <li>If you didn't request this password reset,
                                                 simply ignore this email.</li>
@@ -344,10 +365,9 @@
 
                             </table>
 
-                            <div
-                                style="margin:35px 0;border-top:1px solid #E5E7EB;">
-                            </div>
+                            <div style="margin:35px 0;border-top:1px solid #E5E7EB;"></div>
 
+                            {{-- Support Information --}}
                             <p
                                 style="margin:0;color:#64748B;font-size:15px;line-height:30px;text-align:center;">
 
@@ -355,20 +375,11 @@
 
                                 <br>
 
-                                <a href="mailto:manager@pixelpearltechnologies.com"
+                                <a href="mailto:{{ config('mail.from.address') }}"
                                     style="color:#023A85;text-decoration:none;">
-                                    <b>
-                                        manager@pixelpearltechnologies.com
-                                    </b>
-                                </a>
 
-                                &nbsp;|&nbsp;
+                                    <b>{{ config('mail.from.address') }}</b>
 
-                                <a href="https://tradebo.net/membership-levels/"
-                                    style="color:#023A85;text-decoration:none;">
-                                    <b>
-                                        TradeBO Memberships
-                                    </b>
                                 </a>
 
                             </p>
@@ -376,7 +387,7 @@
                         </td>
                     </tr>
 
-                    <!-- Footer -->
+                    {{-- Footer --}}
                     <tr>
                         <td align="center"
                             style="
@@ -385,14 +396,13 @@
                                 border-radius:0 0 18px 18px;
                             ">
 
-                            <!-- Logo -->
-                            <img src="https://tradebo.net/wp-content/uploads/2026/01/tradebo-logo.png"
-                                alt="TradeBO"
+                            {{-- Company Logo --}}
+                            <img src="https://mastermindtravels.net/wp-content/uploads/2025/07/logo-300x88.png"
+                                alt="Mastermind Travels"
                                 width="180"
-                                height="60"
-                                style="margin:0 auto 20px;">
+                                style="margin:0 auto 20px;height:auto;">
 
-                            <!-- Company Name -->
+                            {{-- Company Name --}}
                             <h3 style="
                                 margin:0;
                                 color:#023A85;
@@ -400,36 +410,46 @@
                                 font-weight:700;
                                 letter-spacing:.5px;
                             ">
-                                Pixelpearl Technologies LLP
+
+                                {{ config('app.name', 'Mastermind Travels') }}
+
                             </h3>
 
-                            <!-- Tagline -->
+                            {{-- Tagline --}}
                             <p style="
                                 margin:12px 0 20px;
                                 color:#6B7280;
                                 font-size:15px;
                                 line-height:26px;
                             ">
-                                Secure • Reliable • Smart Trading Platform
+
+                                Secure • Reliable • Professional Travel Services
+
                             </p>
 
-                            <!-- Copyright -->
+                            {{-- Copyright --}}
                             <p style="
                                 margin:0;
                                 color:#6B7280;
                                 font-size:14px;
                                 line-height:24px;
                             ">
-                                © 2025
-                                <a href="{{ route('frontend.home') }}"
+
+                                © {{ date('Y') }}
+
+                                <a href="{{ config('app.url') }}"
                                     style="
                                         color:#023A85;
                                         text-decoration:none;
                                         font-weight:700;
                                     ">
-                                    TradeBO
+
+                                    {{ config('app.name', 'Mastermind Travels') }}
+
                                 </a>
+
                                 . All Rights Reserved.
+
                             </p>
 
                         </td>
@@ -439,6 +459,7 @@
 
             </td>
         </tr>
+
     </table>
 
 </body>
