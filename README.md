@@ -1111,15 +1111,76 @@ The following are potential future enhancements and are not represented as compl
 - Advanced operational analytics.
 - Additional export and reporting capabilities.
 
+
 ---
 
 # 🖥️ Application Screenshots
 
-The following screenshots show the main screens of the live DriveFlow ERP application developed for Mastermind Travels.
+Explore the key modules and user interfaces of **DriveFlow ERP**, developed for **Mastermind Travels**.
 
-> **Screenshot assets:** `public/backend/assets/img/Mastermind Travels Services/`
+> **Screenshot Directory:** `public/backend/assets/img/Mastermind Travels Services/`
 
-### Driver Attendance\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Driver%20Attendance%20Transport%20Operations%20ERP.jpg" alt="Driver Attendance — DriveFlow ERP" width="100%">\n</p>\n\n### Salary Slips\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Salary%20Slips%20Transport%20Operations%20ERP.jpg" alt="Salary Slips — DriveFlow ERP" width="100%">\n</p>\n\n### Duty Slips\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Duty%20Slips%20Transport%20Operations%20ERP.jpg" alt="Duty Slips — DriveFlow ERP" width="100%">\n</p>\n\n### Duty Assignments\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Duty%20Assignments%20Transport%20Operations%20ERP.jpg" alt="Duty Assignments — DriveFlow ERP" width="100%">\n</p>\n\n### Salary Processing\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Salary%20Processing%20Transport%20Operations%20ERP.jpg" alt="Salary Processing — DriveFlow ERP" width="100%">\n</p>\n\n### Home\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Home%20Transport%20Operations%20ERP.jpg" alt="Home — DriveFlow ERP" width="100%">\n</p>\n\n### Working Sheets\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Working%20Sheets%20Transport%20Operations%20ERP.jpg" alt="Working Sheets — DriveFlow ERP" width="100%">\n</p>\n\n### Travel Requests\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Travel%20Requests%20Transport%20Operations%20ERP.jpg" alt="Travel Requests — DriveFlow ERP" width="100%">\n</p>\n\n### Login\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Transport%20Operations%20ERP%20Login.jpg" alt="Login — DriveFlow ERP" width="100%">\n</p>\n\n### Driver Management\n\n<p align="center">\n    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Driver%20Management%20Transport%20Operations%20ERP.jpg" alt="Driver Management — DriveFlow ERP" width="100%">\n</p>\n\n# 👨‍💻 Developer
+### 🏠 Home Dashboard
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Home%20Transport%20Operations%20ERP.jpg" alt="Home Dashboard — DriveFlow ERP" width="100%">
+</p>
+
+### 👨‍✈️ Driver Management
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Driver%20Management%20Transport%20Operations%20ERP.jpg" alt="Driver Management — DriveFlow ERP" width="100%">
+</p>
+
+### 🕒 Driver Attendance
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Driver%20Attendance%20Transport%20Operations%20ERP.jpg" alt="Driver Attendance — DriveFlow ERP" width="100%">
+</p>
+
+### 🚗 Duty Assignments
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Duty%20Assignments%20Transport%20Operations%20ERP.jpg" alt="Duty Assignments — DriveFlow ERP" width="100%">
+</p>
+
+### 📋 Duty Slips
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Duty%20Slips%20Transport%20Operations%20ERP.jpg" alt="Duty Slips — DriveFlow ERP" width="100%">
+</p>
+
+### 💰 Salary Processing
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Salary%20Processing%20Transport%20Operations%20ERP.jpg" alt="Salary Processing — DriveFlow ERP" width="100%">
+</p>
+
+### 📄 Salary Slips
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Salary%20Slips%20Transport%20Operations%20ERP.jpg" alt="Salary Slips — DriveFlow ERP" width="100%">
+</p>
+
+### 📊 Working Sheets
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Working%20Sheets%20Transport%20Operations%20ERP.jpg" alt="Working Sheets — DriveFlow ERP" width="100%">
+</p>
+
+### 🧳 Travel Requests
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Travel%20Requests%20Transport%20Operations%20ERP.jpg" alt="Travel Requests — DriveFlow ERP" width="100%">
+</p>
+
+### 🔐 Login
+
+<p align="center">
+    <img src="public/backend/assets/img/Mastermind%20Travels%20Services/Transport%20Operations%20ERP%20Login.jpg" alt="Login — DriveFlow ERP" width="100%">
+</p>
+
+# 👨‍💻 Developer
 
 **Abhishek Jha**
 
