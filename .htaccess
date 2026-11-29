@@ -1,0 +1,226 @@
+# =====================================================
+# LARAVEL ROOT .HTACCESS
+# Domain:
+# https://transport.mastermindtravels.net
+#
+# Project Root:
+# /home/hbqzcgk45gct/transport.mastermindtravels.net
+#
+# Public Directory:
+# /public
+# =====================================================
+
+Options -Indexes
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+
+# =====================================================
+# REWRITE ENGINE
+# =====================================================
+
+<IfModule mod_rewrite.c>
+
+    RewriteEngine On
+
+
+    # =================================================
+    # FORCE HTTPS
+    # =================================================
+
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://transport.mastermindtravels.net%{REQUEST_URI} [R=301,L]
+
+
+    # =================================================
+    # BLOCK HIDDEN FILES
+    # =================================================
+
+    RewriteRule (^|/)\.(?!well-known)(.*)$ - [F,L]
+
+
+    # =================================================
+    # BLOCK SENSITIVE FILES
+    # =================================================
+
+    <FilesMatch "(^\.env|^\.env\..*|^\.git|^\.gitignore|^\.gitattributes|composer\.json|composer\.lock|package\.json|package-lock\.json|vite\.config\..*|phpunit\.xml|artisan)$">
+        Require all denied
+    </FilesMatch>
+
+
+    # =================================================
+    # BLOCK BACKUP / LOG / DATABASE FILES
+    # =================================================
+
+    <FilesMatch "\.(env|log|sql|bak|backup|old|orig|save|swp|ini|sh)$">
+        Require all denied
+    </FilesMatch>
+
+
+    # =================================================
+    # AUTHORIZATION HEADER
+    # =================================================
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+
+    # =================================================
+    # XSRF TOKEN
+    # =================================================
+
+    RewriteCond %{HTTP:X-XSRF-TOKEN} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X_XSRF_TOKEN}]
+
+
+    # =================================================
+    # SERVE LARAVEL STORAGE SYMLINK
+    # =================================================
+
+    RewriteRule ^storage/(.*)$ public/storage/$1 [L]
+
+
+    # =================================================
+    # SERVE EXISTING FILES FROM PUBLIC
+    # =================================================
+
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+    RewriteRule ^(.+)$ public/$1 [L]
+
+
+    # =================================================
+    # SERVE EXISTING DIRECTORIES FROM PUBLIC
+    # =================================================
+
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+    RewriteRule ^(.+)$ public/$1 [L]
+
+
+    # =================================================
+    # LARAVEL FRONT CONTROLLER
+    # =================================================
+
+    RewriteRule ^ public/index.php [L]
+
+</IfModule>
+
+
+# =====================================================
+# SECURITY HEADERS
+# =====================================================
+
+<IfModule mod_headers.c>
+
+    Header always set X-Content-Type-Options "nosniff"
+
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # =================================================
+    # HSTS
+    # =================================================
+    # Enable only after HTTPS is confirmed working.
+
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+</IfModule>
+
+
+# =====================================================
+# DISABLE ETAG
+# =====================================================
+
+FileETag None
+
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>
+
+
+# =====================================================
+# GZIP COMPRESSION
+# =====================================================
+
+<IfModule mod_deflate.c>
+
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+
+    AddOutputFilterByType DEFLATE image/svg+xml
+
+</IfModule>
+
+
+# =====================================================
+# BROWSER CACHING
+# =====================================================
+
+<IfModule mod_expires.c>
+
+    ExpiresActive On
+
+    # Images
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+
+    # Fonts
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+
+    # CSS / JS
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+
+    # HTML
+    ExpiresByType text/html "access plus 5 minutes"
+
+</IfModule>
+
+
+# =====================================================
+# CACHE CONTROL
+# =====================================================
+
+<IfModule mod_headers.c>
+
+    # Static Assets
+    <FilesMatch "\.(css|js|jpg|jpeg|png|gif|webp|avif|svg|ico|woff|woff2)$">
+
+        Header set Cache-Control "public, max-age=31536000, immutable"
+
+    </FilesMatch>
+
+
+    # Dynamic Content
+    <FilesMatch "\.(php|html)$">
+
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+
+    </FilesMatch>
+
+</IfModule>
+
+
+# =====================================================
+# DEFAULT INDEX
+# =====================================================
+
+DirectoryIndex index.php
