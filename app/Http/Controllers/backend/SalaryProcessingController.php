@@ -18,6 +18,7 @@ use Illuminate\View\View;
 use InvalidArgumentException;
 use RuntimeException;
 use Throwable;
+use Illuminate\Validation\ValidationException;
 
 class SalaryProcessingController extends Controller
 {
@@ -165,8 +166,7 @@ class SalaryProcessingController extends Controller
         */
 
         $payrollReport = $this->payrollReportService->getReport(
-            $filters,
-            1000000000000
+            $filters
         );
 
 
@@ -303,8 +303,7 @@ class SalaryProcessingController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        return view(
-            'backend.salary-processings.index',
+        return view('backend.salary-processings.index',
             compact(
                 'payrollReport',
                 'payrolls',
@@ -339,7 +338,6 @@ class SalaryProcessingController extends Controller
     | Source attendance and Working Sheet records are not modified.
     |
     */
-
     public function generateMonthly(
         Request $request
     ): RedirectResponse {
@@ -363,7 +361,6 @@ class SalaryProcessingController extends Controller
 
             abort(403);
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -393,7 +390,6 @@ class SalaryProcessingController extends Controller
 
         ]);
 
-
         /*
         |--------------------------------------------------------------------------
         | Generate Payroll
@@ -413,7 +409,6 @@ class SalaryProcessingController extends Controller
                         ? (int) $validated['driver_id']
                         : null
                 );
-
 
             /*
             |--------------------------------------------------------------------------
@@ -436,7 +431,6 @@ class SalaryProcessingController extends Controller
                 ->values()
                 ->all();
 
-
             /*
             |--------------------------------------------------------------------------
             | Success Message
@@ -448,7 +442,6 @@ class SalaryProcessingController extends Controller
                 $generatedCount,
                 $skippedCount
             );
-
 
             /*
             |--------------------------------------------------------------------------
@@ -475,16 +468,45 @@ class SalaryProcessingController extends Controller
 
                 ]);
 
+        } catch (ValidationException $exception) {
+
+            /*
+            |--------------------------------------------------------------------------
+            | Working Sheet Approval / Validation Error
+            |--------------------------------------------------------------------------
+            */
+
+            $errorMessage = $exception->validator->errors()->first();
+
+            return back()
+                ->withInput()
+                ->with(
+                    'error',
+                    $errorMessage ?: 'Payroll generation validation failed.'
+                );
+
         } catch (
             InvalidArgumentException |
             RuntimeException $exception
         ) {
+
+            /*
+            |--------------------------------------------------------------------------
+            | Business Logic Error
+            |--------------------------------------------------------------------------
+            */
 
             return back()
                 ->withInput()
                 ->with('error', $exception->getMessage());
 
         } catch (Throwable $exception) {
+
+            /*
+            |--------------------------------------------------------------------------
+            | Unexpected Error
+            |--------------------------------------------------------------------------
+            */
 
             Log::error(
                 'Monthly payroll generation failed.',

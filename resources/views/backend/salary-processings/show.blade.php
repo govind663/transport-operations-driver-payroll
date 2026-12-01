@@ -304,314 +304,255 @@
 
 @section('content')
 
-<div class="pd-ltr-20 xs-pd-20-10">
+
+@php
+    $driver = $salaryProcessing->driver;
+
+    $driverName = trim(
+        ($driver->first_name ?? '') . ' ' .
+        ($driver->last_name ?? '')
+    );
+
+    if ($driverName === '') {
+        $driverName = $driver->name ?? 'Driver';
+    }
+
+    $money = fn ($value) => '₹' . number_format((float) ($value ?? 0), 2);
+
+    $status = $salaryProcessing->status ?? 'draft';
+
+    $statusClasses = [
+        'draft' => 'badge-secondary',
+        'processed' => 'badge-info',
+        'approved' => 'badge-primary',
+        'paid' => 'badge-success',
+        'cancelled' => 'badge-danger',
+    ];
+
+    $statusClass = $statusClasses[$status] ?? 'badge-secondary';
+
+    $workingSheetTotal = (float) (
+        $salaryProcessing->calculated_working_sheet_total_amount
+        ?? 0
+    );
+
+    $grossSalary = (float) ($salaryProcessing->gross_salary ?? 0);
+    $totalDeductions = (float) ($salaryProcessing->total_deductions ?? 0);
+    $netSalary = (float) ($salaryProcessing->net_salary ?? 0);
+@endphp
+
+<style>
+    .payroll-page {
+        color: #243247;
+    }
+
+    .payroll-hero {
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .payroll-card {
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    .payroll-stat {
+        background: #fff;
+        border: 1px solid #e5eaf0;
+        border-radius: 12px;
+        padding: 20px;
+        height: 100%;
+    }
+
+    .payroll-stat-label {
+        color: #718096;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .payroll-stat-value {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0;
+        color: #243247;
+    }
+
+    .payroll-section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: #243247;
+    }
+
+    .payroll-table td {
+        padding: 11px 8px;
+        vertical-align: middle;
+        border-top: 1px solid #edf0f4;
+    }
+
+    .payroll-table .amount {
+        text-align: right;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .payroll-table .total-row td {
+        background: #f5f8fc;
+        font-weight: 700;
+        border-top: 1px solid #dfe6ef;
+    }
+
+    .payroll-net {
+        background: #f0f8f3;
+        border: 1px solid #cfe8d7;
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    .payroll-net-value {
+        font-size: 32px;
+        font-weight: 800;
+        color: #198754;
+    }
+
+    .payroll-muted {
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .payroll-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #edf2f7;
+    }
+
+    .payroll-info-label {
+        color: #718096;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .payroll-info-value {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    @media print {
+        .no-print,
+        .page-header,
+        .main-footer {
+            display: none !important;
+        }
+
+        .payroll-card,
+        .payroll-hero,
+        .payroll-stat {
+            break-inside: avoid;
+            box-shadow: none !important;
+        }
+
+        body {
+            background: #fff !important;
+        }
+    }
+</style>
+
+<div class="pd-ltr-20 xs-pd-20-10 payroll-page">
 
     <div class="min-height-200px">
 
-        {{-- ========================================================= --}}
         {{-- PAGE HEADER --}}
-        {{-- ========================================================= --}}
-
-        <div class="page-header">
-
+        <div class="page-header no-print">
             <div class="row align-items-center">
-
-                <div class="col-md-7 col-sm-12">
-
-                    <h4 class="text-blue">
-                        Salary Processing Details
-                    </h4>
-
-                    <p class="mb-0">
-                        View complete monthly salary processing information.
+                <div class="col-md-7">
+                    <h4 class="text-blue">Salary Statement</h4>
+                    <p class="mb-0 text-muted">
+                        Complete monthly salary and payroll breakdown.
                     </p>
-
                 </div>
 
-                <div class="col-md-5 col-sm-12 text-right action-buttons">
-
+                <div class="col-md-5 text-md-right mt-3 mt-md-0">
                     <a href="{{ route('salary-processing.index') }}"
                        class="btn btn-secondary">
-
-                        <i class="fa fa-arrow-left"></i>
-
-                        Back
+                        <i class="fa fa-arrow-left"></i> Back
                     </a>
 
                     <a href="{{ route('salary-processing.edit', $salaryProcessing->id) }}"
                        class="btn btn-warning">
-
-                        <i class="dw dw-pencil-1"></i>
-
-                        Edit
+                        <i class="fa fa-pencil"></i> Edit
                     </a>
 
+                    <button type="button"
+                            onclick="window.print()"
+                            class="btn btn-primary">
+                        <i class="fa fa-print"></i> Print
+                    </button>
                 </div>
-
             </div>
-
         </div>
 
+        {{-- DRIVER AND PROCESSING HEADER --}}
+        <div class="payroll-hero">
 
-        {{-- ========================================================= --}}
-        {{-- MAIN HEADER CARD --}}
-        {{-- ========================================================= --}}
+            <div class="row align-items-center">
 
-        <div class="card-box salary-header-card mb-30">
+                <div class="col-md-8">
+                    <div class="d-flex align-items-center">
 
-            <div class="salary-header">
-
-                <div class="row align-items-center">
-
-                    <div class="col-md-8">
-
-                        <div class="d-flex align-items-center">
-
-                            @php
-
-                                $driver = $salaryProcessing->driver;
-
-                                $driverName = trim(
-                                    ($driver->first_name ?? '') . ' ' .
-                                    ($driver->last_name ?? '')
-                                );
-
-                                if ($driverName === '') {
-                                    $driverName = $driver->name ?? 'Driver';
-                                }
-
-                            @endphp
-
-
-                            @if(!empty($driver?->profile_image))
-
-                                <img
-                                    src="{{ asset('storage/' . $driver->profile_image) }}"
-                                    alt="{{ $driverName }}"
-                                    class="driver-avatar mr-3"
-                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
-                                >
-
-                                <span class="driver-placeholder mr-3"
-                                      style="display:none;">
-
-                                    <i class="fa fa-user"></i>
-
-                                </span>
-
-                            @else
-
-                                <span class="driver-placeholder mr-3">
-
-                                    <i class="fa fa-user"></i>
-
-                                </span>
-
-                            @endif
-
-
-                            <div>
-
-                                <h4 class="mb-1">
-                                    {{ $driverName }}
-                                </h4>
-
-                                <p class="mb-1">
-
-                                    Driver Code:
-
-                                    <strong>
-                                        {{ $driver->driver_code ?? '-' }}
-                                    </strong>
-
-                                </p>
-
-                                <p class="mb-0">
-
-                                    Salary Period:
-
-                                    <strong>
-                                        {{ $salaryProcessing->salary_period ?? '-' }}
-                                    </strong>
-
-                                </p>
-
+                        @if(!empty($driver?->profile_image))
+                            <img
+                                src="{{ asset('storage/' . $driver->profile_image) }}"
+                                class="payroll-avatar mr-3"
+                                alt="Driver">
+                        @else
+                            <div class="payroll-avatar mr-3 d-flex align-items-center justify-content-center">
+                                <i class="fa fa-user fa-2x text-muted"></i>
                             </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-md-4 text-md-right mt-3 mt-md-0">
-
-                        @php
-
-                            $status = $salaryProcessing->status ?? 'draft';
-
-                            $statusClass = match ($status) {
-
-                                'draft' =>
-                                    'status-draft',
-
-                                'processed' =>
-                                    'status-processed',
-
-                                'approved' =>
-                                    'status-approved',
-
-                                'paid' =>
-                                    'status-paid',
-
-                                'cancelled' =>
-                                    'status-cancelled',
-
-                                default =>
-                                    'status-draft',
-
-                            };
-
-                        @endphp
-
-                        <span class="status-badge {{ $statusClass }}">
-
-                            <i class="fa fa-circle mr-1"
-                               style="font-size:7px;"></i>
-
-                            {{ ucfirst($status) }}
-
-                        </span>
-
-                        <div class="mt-2">
-
-                            <small>
-                                Processing ID:
-                                <strong>#{{ $salaryProcessing->id }}</strong>
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        {{-- ========================================================= --}}
-        {{-- SALARY SUMMARY --}}
-        {{-- ========================================================= --}}
-
-        <div class="row mb-30">
-
-            {{-- Gross Salary --}}
-            <div class="col-lg-3 col-md-6 mb-20">
-
-                <div class="summary-card">
-
-                    <div class="d-flex align-items-center mb-3">
-
-                        <span class="summary-icon mr-3">
-                            <i class="fa fa-money"></i>
-                        </span>
+                        @endif
 
                         <div>
-                            <div class="summary-label">
-                                Gross Salary
+                            <h4 class="mb-1">{{ $driverName }}</h4>
+
+                            <div class="payroll-muted">
+                                Driver Code:
+                                <strong>{{ $driver->driver_code ?? '-' }}</strong>
                             </div>
 
-                            <p class="summary-value">
-                                ₹{{ number_format((float) ($salaryProcessing->gross_salary ?? 0), 2) }}
-                            </p>
+                            <div class="payroll-muted">
+                                Mobile:
+                                {{ $driver->mobile ?? '-' }}
+                            </div>
                         </div>
 
                     </div>
-
                 </div>
 
-            </div>
+                <div class="col-md-4 text-md-right mt-3 mt-md-0">
 
+                    <span class="badge {{ $statusClass }} p-2">
+                        {{ ucfirst($status) }}
+                    </span>
 
-            {{-- Deductions --}}
-            <div class="col-lg-3 col-md-6 mb-20">
-
-                <div class="summary-card">
-
-                    <div class="d-flex align-items-center mb-3">
-
-                        <span class="summary-icon mr-3">
-                            <i class="fa fa-minus-circle"></i>
-                        </span>
-
+                    <div class="mt-2">
+                        <small class="payroll-muted">Processing Number</small>
                         <div>
-                            <div class="summary-label">
-                                Total Deductions
-                            </div>
-
-                            <p class="summary-value">
-                                ₹{{ number_format((float) ($salaryProcessing->total_deductions ?? 0), 2) }}
-                            </p>
+                            <strong>{{ $salaryProcessing->processing_no }}</strong>
                         </div>
-
                     </div>
 
-                </div>
-
-            </div>
-
-
-            {{-- Net Salary --}}
-            <div class="col-lg-3 col-md-6 mb-20">
-
-                <div class="summary-card">
-
-                    <div class="d-flex align-items-center mb-3">
-
-                        <span class="summary-icon mr-3">
-                            <i class="fa fa-check-circle"></i>
-                        </span>
-
-                        <div>
-                            <div class="summary-label">
-                                Net Salary
-                            </div>
-
-                            <p class="summary-value text-success">
-                                ₹{{ number_format((float) ($salaryProcessing->net_salary ?? 0), 2) }}
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- Overtime --}}
-            <div class="col-lg-3 col-md-6 mb-20">
-
-                <div class="summary-card">
-
-                    <div class="d-flex align-items-center mb-3">
-
-                        <span class="summary-icon mr-3">
-                            <i class="fa fa-clock-o"></i>
-                        </span>
-
-                        <div>
-                            <div class="summary-label">
-                                Overtime Hours
-                            </div>
-
-                            <p class="summary-value">
-                                {{ number_format((float) ($salaryProcessing->overtime_hours ?? 0), 2) }}
-                                <small class="text-muted">hrs</small>
-                            </p>
-                        </div>
-
+                    <div class="mt-1">
+                        <small class="payroll-muted">
+                            {{ $salaryProcessing->salary_period }}
+                            | #{{ $salaryProcessing->id }}
+                        </small>
                     </div>
 
                 </div>
@@ -620,804 +561,492 @@
 
         </div>
 
+        {{-- FINANCIAL SUMMARY --}}
+        <div class="row mb-3">
 
-        {{-- ========================================================= --}}
-        {{-- DRIVER + SALARY PERIOD --}}
-        {{-- ========================================================= --}}
-
-        <div class="row">
-
-            <div class="col-lg-6">
-
-                <div class="card-box section-card">
-
-                    <div class="section-title">
-
-                        <h4>
-                            <i class="fa fa-user mr-2"></i>
-                            Driver Information
-                        </h4>
-
-                    </div>
-
-                    <div class="section-body">
-
-                        <div class="row">
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Driver Name
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $driverName }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Driver Code
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $driver->driver_code ?? '-' }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Mobile
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $driver->mobile ?? '-' }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Role
-                                    </div>
-
-                                    <div class="detail-value">
-
-                                        <span class="badge badge-primary">
-                                            {{ ucfirst($salaryProcessing->role ?? 'driver') }}
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="payroll-stat">
+                    <div class="payroll-stat-label">Gross Earnings</div>
+                    <p class="payroll-stat-value">
+                        {{ $money($grossSalary) }}
+                    </p>
+                    <small class="payroll-muted">
+                        Basic Salary + Working Sheet Earnings + Other Earnings
+                    </small>
                 </div>
-
             </div>
 
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="payroll-stat">
+                    <div class="payroll-stat-label">Total Deductions</div>
+                    <p class="payroll-stat-value text-danger">
+                        {{ $money($totalDeductions) }}
+                    </p>
+                    <small class="payroll-muted">
+                        Advance, Loan, Penalty and Other Deductions
+                    </small>
+                </div>
+            </div>
 
-            <div class="col-lg-6">
+            <div class="col-lg-4 col-md-12 mb-3">
+                <div class="payroll-stat">
+                    <div class="payroll-stat-label">Net Payable Salary</div>
+                    <p class="payroll-stat-value text-success">
+                        {{ $money($netSalary) }}
+                    </p>
+                    <small class="payroll-muted">
+                        Final amount payable to driver
+                    </small>
+                </div>
+            </div>
 
-                <div class="card-box section-card">
+        </div>
 
-                    <div class="section-title">
+        {{-- EMPLOYMENT AND PERIOD INFORMATION --}}
+        <div class="payroll-card">
 
-                        <h4>
-                            <i class="fa fa-calendar mr-2"></i>
-                            Salary Period
-                        </h4>
+            <h5 class="payroll-section-title">
+                <i class="fa fa-user mr-2"></i>
+                Payroll Information
+            </h5>
 
+            <div class="row">
+
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Driver Name</div>
+                    <div class="payroll-info-value">{{ $driverName }}</div>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Driver Code</div>
+                    <div class="payroll-info-value">
+                        {{ $driver->driver_code ?? '-' }}
                     </div>
+                </div>
 
-                    <div class="section-body">
-
-                        <div class="row">
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Salary Month
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $salaryProcessing->salary_period ?? '-' }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Salary Year
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $salaryProcessing->salary_year ?? '-' }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Period From
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $salaryProcessing->period_from?->format('d M Y') ?? '-' }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="detail-item">
-
-                                    <div class="detail-label">
-                                        Period To
-                                    </div>
-
-                                    <div class="detail-value">
-                                        {{ $salaryProcessing->period_to?->format('d M Y') ?? '-' }}
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Salary Period</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->salary_period }}
                     </div>
+                </div>
 
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Role</div>
+                    <div class="payroll-info-value">
+                        {{ ucfirst($salaryProcessing->role ?? 'driver') }}
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="payroll-info-label">Salary Month</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->salary_month }}
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="payroll-info-label">Salary Year</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->salary_year }}
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="payroll-info-label">Created At</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->created_at?->format('d M Y, h:i A') ?? '-' }}
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="payroll-info-label">Payment Date</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->payment_date?->format('d M Y') ?? '-' }}
+                    </div>
                 </div>
 
             </div>
 
         </div>
 
+        {{-- ATTENDANCE SUMMARY --}}
+        <div class="payroll-card">
 
-        {{-- ========================================================= --}}
-        {{-- ATTENDANCE / WORKING --}}
-        {{-- ========================================================= --}}
+            <h5 class="payroll-section-title">
+                <i class="fa fa-calendar-check-o mr-2"></i>
+                Attendance and Working Summary
+            </h5>
 
-        <div class="card-box section-card">
+            <div class="row">
 
-            <div class="section-title">
-
-                <h4>
-                    <i class="fa fa-calendar-check-o mr-2"></i>
-                    Attendance & Working Summary
-                </h4>
-
-            </div>
-
-            <div class="section-body">
-
-                <div class="row">
-
-                    <div class="col-lg-3 col-md-6">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Total Working Days
-                            </div>
-
-                            <div class="detail-value">
-                                {{ number_format((float) ($salaryProcessing->total_days ?? 0), 2) }}
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-lg-3 col-md-6">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Present Days
-                            </div>
-
-                            <div class="detail-value text-success">
-                                {{ number_format((float) ($salaryProcessing->present_days ?? 0), 2) }}
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-lg-3 col-md-6">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Absent Days
-                            </div>
-
-                            <div class="detail-value text-danger">
-                                {{ number_format((float) ($salaryProcessing->absent_days ?? 0), 2) }}
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-lg-3 col-md-6">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Leave Days
-                            </div>
-
-                            <div class="detail-value text-warning">
-                                {{ number_format((float) ($salaryProcessing->leave_days ?? 0), 2) }}
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-lg-6">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Total Working Hours
-                            </div>
-
-                            <div class="detail-value">
-                                {{ number_format((float) ($salaryProcessing->total_hours ?? 0), 2) }}
-                                Hours
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="col-lg-6">
-
-                        <div class="detail-item">
-
-                            <div class="detail-label">
-                                Overtime Hours
-                            </div>
-
-                            <div class="detail-value">
-                                {{ number_format((float) ($salaryProcessing->overtime_hours ?? 0), 2) }}
-                                Hours
-                            </div>
-
-                        </div>
-
-                    </div>
-
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="payroll-info-label">Working Days</div>
+                    <h4>{{ number_format((float) $salaryProcessing->total_working_days, 2) }}</h4>
                 </div>
 
-            </div>
-
-        </div>
-
-
-        {{-- ========================================================= --}}
-        {{-- EARNINGS + DEDUCTIONS --}}
-        {{-- ========================================================= --}}
-
-        <div class="row">
-
-            {{-- Earnings --}}
-            <div class="col-lg-6">
-
-                <div class="card-box section-card">
-
-                    <div class="section-title">
-
-                        <h4>
-                            <i class="fa fa-plus-circle mr-2"></i>
-                            Earnings
-                        </h4>
-
-                    </div>
-
-                    <div class="section-body">
-
-                        <table class="table table-borderless amount-table mb-0">
-
-                            <tbody>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Basic Salary
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->basic_salary ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Allowance
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->allowance_amount ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Overtime
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->overtime_amount ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Bonus
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->bonus_amount ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Other Earnings
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->other_earnings ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr class="total-row gross-row">
-
-                                    <td>
-                                        Gross Salary
-                                    </td>
-
-                                    <td class="amount-value text-primary">
-                                        ₹{{ number_format((float) ($salaryProcessing->gross_salary ?? 0), 2) }}
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- Deductions --}}
-            <div class="col-lg-6">
-
-                <div class="card-box section-card">
-
-                    <div class="section-title">
-
-                        <h4>
-                            <i class="fa fa-minus-circle mr-2"></i>
-                            Deductions
-                        </h4>
-
-                    </div>
-
-                    <div class="section-body">
-
-                        <table class="table table-borderless amount-table mb-0">
-
-                            <tbody>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Advance
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->advance_amount ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Other Deduction
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->deduction_amount ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Other Deductions
-                                    </td>
-
-                                    <td class="amount-value">
-                                        ₹{{ number_format((float) ($salaryProcessing->other_deductions ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="amount-label">
-                                        Total Deductions
-                                    </td>
-
-                                    <td class="amount-value text-danger">
-                                        ₹{{ number_format((float) ($salaryProcessing->total_deductions ?? 0), 2) }}
-                                    </td>
-                                </tr>
-
-                                <tr class="total-row net-row">
-
-                                    <td>
-                                        Net Salary
-                                    </td>
-
-                                    <td class="amount-value text-success">
-
-                                        ₹{{ number_format((float) ($salaryProcessing->net_salary ?? 0), 2) }}
-
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        {{-- ========================================================= --}}
-        {{-- NET PAYABLE --}}
-        {{-- ========================================================= --}}
-
-        <div class="card-box section-card">
-
-            <div class="section-body">
-
-                <div class="row align-items-center">
-
-                    <div class="col-md-7">
-
-                        <h4 class="mb-2 text-blue">
-                            Final Salary Payable
-                        </h4>
-
-                        <p class="mb-0 text-muted">
-
-                            Final payable amount after all earnings
-                            and applicable deductions.
-
-                        </p>
-
-                    </div>
-
-                    <div class="col-md-5 mt-3 mt-md-0">
-
-                        <div class="net-salary-box text-md-right">
-
-                            <div class="net-salary-label">
-                                Net Salary
-                            </div>
-
-                            <div class="net-salary-value">
-
-                                ₹{{ number_format((float) ($salaryProcessing->net_salary ?? 0), 2) }}
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        {{-- ========================================================= --}}
-        {{-- REMARKS --}}
-        {{-- ========================================================= --}}
-
-        @if(!empty($salaryProcessing->remarks))
-
-            <div class="card-box section-card">
-
-                <div class="section-title">
-
-                    <h4>
-                        <i class="fa fa-commenting-o mr-2"></i>
-                        Remarks
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="payroll-info-label">Present Days</div>
+                    <h4 class="text-success">
+                        {{ number_format((float) $salaryProcessing->present_days, 2) }}
                     </h4>
-
                 </div>
 
-                <div class="section-body">
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="payroll-info-label">Absent Days</div>
+                    <h4 class="text-danger">
+                        {{ number_format((float) $salaryProcessing->absent_days, 2) }}
+                    </h4>
+                </div>
 
-                    <div class="remarks-box">
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="payroll-info-label">Paid Days</div>
+                    <h4 class="text-primary">
+                        {{ number_format((float) $salaryProcessing->paid_days, 2) }}
+                    </h4>
+                </div>
 
-                        {!! nl2br(e($salaryProcessing->remarks)) !!}
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="payroll-info-label">Duty Days</div>
+                    <h4>
+                        {{ number_format((float) $salaryProcessing->total_duty_days, 2) }}
+                    </h4>
+                </div>
 
+                <div class="col-lg-2 col-md-4 col-6 mb-3">
+                    <div class="payroll-info-label">Total KM</div>
+                    <h4>
+                        {{ number_format((float) $salaryProcessing->total_km, 2) }}
+                    </h4>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="payroll-info-label">Overtime Hours</div>
+                    <div class="payroll-info-value">
+                        {{ number_format((float) $salaryProcessing->overtime_hours, 2) }} Hours
                     </div>
-
                 </div>
 
+            </div>
+
+        </div>
+
+        {{-- EARNINGS BREAKDOWN --}}
+        <div class="payroll-card">
+
+            <h5 class="payroll-section-title">
+                <i class="fa fa-plus-circle text-success mr-2"></i>
+                Earnings Breakdown
+            </h5>
+
+            <p class="payroll-muted">
+                Detailed breakdown of monthly salary and eligible Working Sheet earnings.
+            </p>
+
+            <div class="table-responsive">
+
+                <table class="table payroll-table">
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <strong>Basic Salary</strong>
+                                <div class="payroll-muted">
+                                    Monthly salary calculated according to paid days
+                                </div>
+                            </td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->basic_salary) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                Working Sheet - Base Amount
+                            </td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->working_sheet_base_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Working Sheet - Extra KM</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->extra_km_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Working Sheet - Allowance</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->allowance_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Working Sheet - Overtime Amount</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->overtime_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Working Sheet - Expense Reimbursement</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->expense_reimbursement_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Working Sheet - Other Amount</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->working_sheet_other_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr class="total-row">
+                            <td>Working Sheet Total</td>
+                            <td class="amount">
+                                {{ $money($workingSheetTotal) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Bonus</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->bonus_amount) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Other Earnings</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->other_earnings) }}
+                            </td>
+                        </tr>
+
+                        <tr class="total-row">
+                            <td>Gross Salary</td>
+                            <td class="amount text-primary">
+                                {{ $money($grossSalary) }}
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {{-- DEDUCTIONS BREAKDOWN --}}
+        <div class="payroll-card">
+
+            <h5 class="payroll-section-title">
+                <i class="fa fa-minus-circle text-danger mr-2"></i>
+                Deductions Breakdown
+            </h5>
+
+            <div class="table-responsive">
+
+                <table class="table payroll-table">
+
+                    <tbody>
+
+                        <tr>
+                            <td>Advance Deduction</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->advance_deduction) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Loan Deduction</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->loan_deduction) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Penalty Deduction</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->penalty_deduction) }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Other Deductions</td>
+                            <td class="amount">
+                                {{ $money($salaryProcessing->other_deductions) }}
+                            </td>
+                        </tr>
+
+                        <tr class="total-row">
+                            <td>Total Deductions</td>
+                            <td class="amount text-danger">
+                                {{ $money($totalDeductions) }}
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {{-- FINAL PAYABLE --}}
+        <div class="payroll-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-7">
+                    <h5 class="payroll-section-title mb-2">
+                        Final Salary Payable
+                    </h5>
+
+                    <p class="payroll-muted mb-0">
+                        Net payable amount after subtracting all applicable deductions
+                        from gross earnings.
+                    </p>
+                </div>
+
+                <div class="col-md-5 mt-3 mt-md-0">
+                    <div class="payroll-net text-md-right">
+                        <div class="payroll-muted">NET PAYABLE</div>
+                        <div class="payroll-net-value">
+                            {{ $money($netSalary) }}
+                        </div>
+                        <small class="text-success">
+                            Gross Salary - Total Deductions
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        {{-- REMARKS --}}
+        @if(filled($salaryProcessing->remarks))
+
+            <div class="payroll-card">
+                <h5 class="payroll-section-title">
+                    <i class="fa fa-commenting-o mr-2"></i>
+                    Remarks
+                </h5>
+
+                <div>
+                    {!! nl2br(e($salaryProcessing->remarks)) !!}
+                </div>
             </div>
 
         @endif
 
+        {{-- AUDIT INFORMATION --}}
+        <div class="payroll-card">
 
-        {{-- ========================================================= --}}
-        {{-- AUDIT / PROCESSING HISTORY --}}
-        {{-- ========================================================= --}}
+            <h5 class="payroll-section-title">
+                <i class="fa fa-history mr-2"></i>
+                Processing and Approval History
+            </h5>
 
-        <div class="card-box section-card">
+            <div class="row">
 
-            <div class="section-title">
-
-                <h4>
-                    <i class="fa fa-history mr-2"></i>
-                    Processing & Audit Information
-                </h4>
-
-            </div>
-
-            <div class="section-body">
-
-                <div class="timeline">
-
-                    {{-- Created --}}
-                    <div class="timeline-item">
-
-                        <span class="timeline-dot"></span>
-
-                        <div class="timeline-title">
-                            Salary Processing Created
-                        </div>
-
-                        <div class="timeline-meta">
-
-                            {{ $salaryProcessing->createdBy?->name ?? 'System' }}
-
-                            @if($salaryProcessing->created_at)
-                                ·
-                                {{ $salaryProcessing->created_at->format('d M Y, h:i A') }}
-                            @endif
-
-                        </div>
-
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Created By</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->createdBy?->name ?? 'System' }}
                     </div>
+                </div>
 
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Processed By</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->processedBy?->name ?? '-' }}
+                    </div>
+                </div>
 
-                    {{-- Processed --}}
-                    @if($salaryProcessing->processedBy)
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Approved By</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->approvedBy?->name ?? '-' }}
+                    </div>
+                </div>
 
-                        <div class="timeline-item">
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="payroll-info-label">Paid By</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->paidBy?->name ?? '-' }}
+                    </div>
+                </div>
 
-                            <span class="timeline-dot"></span>
+                <div class="col-md-3 col-6">
+                    <div class="payroll-info-label">Last Updated By</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->updatedBy?->name ?? '-' }}
+                    </div>
+                </div>
 
-                            <div class="timeline-title">
-                                Salary Processed
-                            </div>
-
-                            <div class="timeline-meta">
-
-                                {{ $salaryProcessing->processedBy->name }}
-
-                                @if($salaryProcessing->updated_at)
-                                    ·
-                                    {{ $salaryProcessing->updated_at->format('d M Y, h:i A') }}
-                                @endif
-
-                            </div>
-
-                        </div>
-
-                    @endif
-
-
-                    {{-- Approved --}}
-                    @if($salaryProcessing->approvedBy)
-
-                        <div class="timeline-item">
-
-                            <span class="timeline-dot"></span>
-
-                            <div class="timeline-title">
-                                Salary Approved
-                            </div>
-
-                            <div class="timeline-meta">
-
-                                {{ $salaryProcessing->approvedBy->name }}
-
-                            </div>
-
-                        </div>
-
-                    @endif
-
-
-                    {{-- Updated --}}
-                    @if($salaryProcessing->updatedBy)
-
-                        <div class="timeline-item">
-
-                            <span class="timeline-dot"></span>
-
-                            <div class="timeline-title">
-                                Last Updated
-                            </div>
-
-                            <div class="timeline-meta">
-
-                                {{ $salaryProcessing->updatedBy->name }}
-
-                                @if($salaryProcessing->updated_at)
-                                    ·
-                                    {{ $salaryProcessing->updated_at->format('d M Y, h:i A') }}
-                                @endif
-
-                            </div>
-
-                        </div>
-
-                    @endif
-
-
-                    {{-- Deleted --}}
-                    @if($salaryProcessing->deletedBy)
-
-                        <div class="timeline-item">
-
-                            <span class="timeline-dot"
-                                  style="background:#dc3545;"></span>
-
-                            <div class="timeline-title text-danger">
-                                Salary Processing Deleted
-                            </div>
-
-                            <div class="timeline-meta">
-
-                                {{ $salaryProcessing->deletedBy->name }}
-
-                            </div>
-
-                        </div>
-
-                    @endif
-
+                <div class="col-md-3 col-6">
+                    <div class="payroll-info-label">Last Updated</div>
+                    <div class="payroll-info-value">
+                        {{ $salaryProcessing->updated_at?->format('d M Y, h:i A') ?? '-' }}
+                    </div>
                 </div>
 
             </div>
 
         </div>
 
-
-        {{-- ========================================================= --}}
         {{-- FOOTER ACTIONS --}}
-        {{-- ========================================================= --}}
+        <div class="payroll-card no-print">
 
-        <div class="card-box section-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
 
-            <div class="section-body">
+                <div>
+                    <strong>
+                        {{ $salaryProcessing->processing_no }}
+                    </strong>
 
-                <div class="d-flex justify-content-between align-items-center flex-wrap">
-
-                    <div>
-
-                        <strong>
-                            Salary Processing #{{ $salaryProcessing->id }}
-                        </strong>
-
-                        <span class="text-muted ml-2">
-                            {{ $salaryProcessing->salary_period ?? '-' }}
-                        </span>
-
+                    <div class="payroll-muted">
+                        {{ $salaryProcessing->salary_period }}
                     </div>
+                </div>
 
-                    <div class="mt-2 mt-md-0">
+                <div class="mt-3 mt-md-0">
 
-                        <a href="{{ route('salary-processing.index') }}"
-                           class="btn btn-secondary">
+                    <a href="{{ route('salary-processing.index') }}"
+                       class="btn btn-secondary">
+                        <i class="fa fa-list"></i>
+                        Salary Processing List
+                    </a>
 
-                            <i class="fa fa-list"></i>
+                    <a href="{{ route('salary-processing.edit', $salaryProcessing->id) }}"
+                       class="btn btn-warning">
+                        <i class="fa fa-pencil"></i>
+                        Edit Processing
+                    </a>
 
-                            Salary Processing List
-
-                        </a>
-
-                        <a href="{{ route('salary-processing.edit', $salaryProcessing->id) }}"
-                           class="btn btn-warning">
-
-                            <i class="dw dw-pencil-1"></i>
-
-                            Edit Processing
-
-                        </a>
-
-                    </div>
+                    <button type="button"
+                            onclick="window.print()"
+                            class="btn btn-primary">
+                        <i class="fa fa-print"></i>
+                        Print Statement
+                    </button>
 
                 </div>
 
             </div>
 
         </div>
-
 
         <x-backend.footer />
 
     </div>
-
 </div>
 
 @endsection

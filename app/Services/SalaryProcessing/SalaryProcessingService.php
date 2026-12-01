@@ -10,6 +10,7 @@ use App\Models\DriverAttendance;
 use App\Models\WorkingSheet;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -26,9 +27,8 @@ class SalaryProcessingService
     */
 
     public function getPaginated(
-        array $filters = [],
-        int $perPage = 10000000000000
-    ): LengthAwarePaginator {
+        array $filters = []
+    ): Collection {
 
         $query = SalaryProcessing::query()
             ->with([
@@ -223,8 +223,7 @@ class SalaryProcessingService
             ->latest('salary_year')
             ->latest('salary_month')
             ->latest('id')
-            ->paginate(max(1, $perPage))
-            ->withQueryString();
+            ->get();
     }
 
 
@@ -1433,7 +1432,7 @@ class SalaryProcessingService
         );
     }
 
-        /*
+    /*
     |--------------------------------------------------------------------------
     | PROCESS SALARY
     |--------------------------------------------------------------------------
@@ -1916,7 +1915,6 @@ class SalaryProcessingService
     | Attendance and Working Sheet source records are read only.
     |
     */
-
     public function generateMonthlyPayroll(
         int $month,
         int $year,
@@ -2076,13 +2074,11 @@ class SalaryProcessingService
         ];
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | GENERATE PAYROLL FOR ONE DRIVER
     |--------------------------------------------------------------------------
     */
-
     public function generateForDriver(
         int $driverId,
         int $month,
@@ -2148,10 +2144,6 @@ class SalaryProcessingService
             |--------------------------------------------------------------------------
             | Monthly Gross Salary
             |--------------------------------------------------------------------------
-            |
-            | This is the original monthly salary stored in the Driver record.
-            | It is not directly saved as the payable basic_salary.
-            |
             */
 
             $monthlyBasicSalary = (float) (
@@ -2201,6 +2193,38 @@ class SalaryProcessingService
 
             /*
             |--------------------------------------------------------------------------
+            | Working Sheet Approval Validation
+            |--------------------------------------------------------------------------
+            |
+            | Every Working Sheet in the selected salary period
+            | must be Approved or Completed.
+            |
+            */
+
+            $unapprovedWorkingSheetsCount = WorkingSheet::query()
+                ->where('driver_id', $driverId)
+                ->whereBetween('work_date', [
+                    $periodStart->toDateString(),
+                    $periodEnd->toDateString(),
+                ])
+                ->whereNotIn('status', [
+                    WorkingSheet::STATUS_APPROVED,
+                    WorkingSheet::STATUS_COMPLETED,
+                ])
+                ->count();
+
+            if ($unapprovedWorkingSheetsCount > 0) {
+
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'working_sheets' => sprintf(
+                        'Payroll cannot be generated. %d Working Sheet(s) for this driver are not yet Approved or Completed. Please approve or complete all Working Sheets before generating payroll.',
+                        $unapprovedWorkingSheetsCount
+                    ),
+                ]);
+            }
+
+            /*
+            |--------------------------------------------------------------------------
             | Attendance Aggregation
             |--------------------------------------------------------------------------
             */
@@ -2239,24 +2263,6 @@ class SalaryProcessingService
             |--------------------------------------------------------------------------
             | Calculate Calendar-Days-Based Basic Salary
             |--------------------------------------------------------------------------
-            |
-            | Example:
-            |
-            | Monthly Gross Salary = 19000
-            | November Calendar Days = 30
-            | Paid Days = 10
-            |
-            | Daily Salary = 19000 / 30
-            | Payable Basic Salary = Daily Salary * 10
-            | Payable Basic Salary = 6333.33
-            |
-            | Paid days include:
-            | - Full present day: 1.0
-            | - Half day: 0.5
-            | - Paid leave: 1.0
-            | - Other paid attendance statuses as defined
-            |   in getAttendanceSummary().
-            |
             */
 
             $payableBasicSalary = $this->calculateProratedBasicSalary(
@@ -2312,6 +2318,12 @@ class SalaryProcessingService
 
                     'salary_year' => $year,
 
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Attendance Summary
+                    |--------------------------------------------------------------------------
+                    */
+
                     'total_working_days' =>
                         $attendanceSummary['total_working_days'],
 
@@ -2321,8 +2333,20 @@ class SalaryProcessingService
                     'absent_days' =>
                         $attendanceSummary['absent_days'],
 
+                    'leave_days' =>
+                        $attendanceSummary['leave_days'] ?? 0,
+
                     'paid_days' =>
                         $attendanceSummary['paid_days'],
+
+                    'total_hours' =>
+                        $attendanceSummary['total_hours'] ?? 0,
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Working Sheet Summary
+                    |--------------------------------------------------------------------------
+                    */
 
                     'overtime_hours' =>
                         $workingSheetSummary['overtime_hours'],
@@ -2337,9 +2361,6 @@ class SalaryProcessingService
                     |--------------------------------------------------------------------------
                     | Payable Basic Salary
                     |--------------------------------------------------------------------------
-                    |
-                    | Save the prorated amount, not the original monthly amount.
-                    |
                     */
 
                     'basic_salary' =>
@@ -2349,10 +2370,6 @@ class SalaryProcessingService
                     |--------------------------------------------------------------------------
                     | Working Sheet Earnings
                     |--------------------------------------------------------------------------
-                    |
-                    | These amounts remain separate from prorated Basic Salary.
-                    | They are added to gross salary by calculateSalary().
-                    |
                     */
 
                     'allowance_amount' =>
@@ -2376,8 +2393,20 @@ class SalaryProcessingService
                     'working_sheet_total_amount' =>
                         $workingSheetSummary['working_sheet_total_amount'],
 
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Advance Deduction
+                    |--------------------------------------------------------------------------
+                    */
+
                     'advance_deduction' =>
                         $advanceDeduction,
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Payroll Status
+                    |--------------------------------------------------------------------------
+                    */
 
                     'status' =>
                         SalaryProcessing::STATUS_DRAFT,
@@ -2400,9 +2429,6 @@ class SalaryProcessingService
             |--------------------------------------------------------------------------
             | Update Existing Draft Payroll
             |--------------------------------------------------------------------------
-            |
-            | Existing processing_no is preserved.
-            |
             */
 
             if ($salaryProcessing) {
@@ -2410,15 +2436,6 @@ class SalaryProcessingService
                 $salaryProcessing->fill($data);
 
                 $salaryProcessing->updated_by = Auth::id();
-
-                /*
-                |--------------------------------------------------------------------------
-                | Recalculate Using Existing Payable Snapshot
-                |--------------------------------------------------------------------------
-                |
-                | Do not prorate again here.
-                |
-                */
 
                 $salaryProcessing->calculateSalary();
 
@@ -2430,10 +2447,6 @@ class SalaryProcessingService
                 |--------------------------------------------------------------------------
                 | Create New Payroll
                 |--------------------------------------------------------------------------
-                |
-                | SalaryProcessing model booted events automatically
-                | generate and persist processing_no using the new ID.
-                |
                 */
 
                 $data['created_by'] = Auth::id();
@@ -2506,7 +2519,7 @@ class SalaryProcessingService
         });
     }
 
-        /*
+    /*
     |--------------------------------------------------------------------------
     | PREVIEW STANDALONE SALARY SLIP
     |--------------------------------------------------------------------------
@@ -2838,13 +2851,11 @@ class SalaryProcessingService
         ];
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | GET ATTENDANCE SUMMARY
     |--------------------------------------------------------------------------
     */
-
     protected function getAttendanceSummary(
         int $driverId,
         Carbon $periodStart,
@@ -2869,7 +2880,47 @@ class SalaryProcessingService
             ->get([
                 'status',
                 'attendance_date',
+                'total_hours',
             ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Total Calendar Days
+        |--------------------------------------------------------------------------
+        */
+
+        $totalCalendarDays = $periodStart->copy()
+            ->startOfDay()
+            ->diffInDays(
+                $periodEnd->copy()->startOfDay()
+            ) + 1;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Recorded Attendance Days
+        |--------------------------------------------------------------------------
+        */
+
+        $recordedDays = $attendances
+            ->pluck('attendance_date')
+            ->map(fn ($date) => Carbon::parse($date)->toDateString())
+            ->unique()
+            ->count();
+
+        /*
+        |--------------------------------------------------------------------------
+        | Missing Attendance Days
+        |--------------------------------------------------------------------------
+        |
+        | Only dates without any attendance record will be
+        | automatically considered absent.
+        |
+        */
+
+        $missingAttendanceDays = max(
+            0,
+            $totalCalendarDays - $recordedDays
+        );
 
         /*
         |--------------------------------------------------------------------------
@@ -2889,7 +2940,7 @@ class SalaryProcessingService
 
         /*
         |--------------------------------------------------------------------------
-        | Paid Leave Statuses
+        | Paid Leave / Non-Working Statuses
         |--------------------------------------------------------------------------
         */
 
@@ -2907,15 +2958,17 @@ class SalaryProcessingService
 
         /*
         |--------------------------------------------------------------------------
-        | Non-Working Statuses
+        | Leave Statuses
         |--------------------------------------------------------------------------
         */
 
-        $nonWorkingStatuses = [
-            DriverAttendance::STATUS_HOLIDAY,
-            DriverAttendance::STATUS_WEEKLY_OFF,
-            DriverAttendance::STATUS_RESTRICTED_HOLIDAY,
-            DriverAttendance::STATUS_COMP_OFF,
+        $leaveStatuses = [
+            DriverAttendance::STATUS_LEAVE,
+            DriverAttendance::STATUS_MATERNITY_LEAVE,
+            DriverAttendance::STATUS_SICK_LEAVE,
+            DriverAttendance::STATUS_CASUAL_LEAVE,
+            DriverAttendance::STATUS_PAID_LEAVE,
+            DriverAttendance::STATUS_UNPAID_LEAVE,
         ];
 
         /*
@@ -2924,13 +2977,15 @@ class SalaryProcessingService
         |--------------------------------------------------------------------------
         */
 
-        $totalWorkingDays = 0.0;
-
         $presentDays = 0.0;
 
         $absentDays = 0.0;
 
+        $leaveDays = 0.0;
+
         $paidDays = 0.0;
+
+        $totalHours = 0.0;
 
         /*
         |--------------------------------------------------------------------------
@@ -2944,13 +2999,23 @@ class SalaryProcessingService
 
             /*
             |--------------------------------------------------------------------------
-            | Total Working Days
+            | Total Working Hours
             |--------------------------------------------------------------------------
             */
 
-            if (!in_array($status, $nonWorkingStatuses, true)) {
+            $totalHours += (float) (
+                $attendance->total_hours ?? 0
+            );
 
-                $totalWorkingDays += 1;
+            /*
+            |--------------------------------------------------------------------------
+            | Leave Days
+            |--------------------------------------------------------------------------
+            */
+
+            if (in_array($status, $leaveStatuses, true)) {
+
+                $leaveDays += 1;
             }
 
             /*
@@ -2972,12 +3037,6 @@ class SalaryProcessingService
             |--------------------------------------------------------------------------
             | Half Day
             |--------------------------------------------------------------------------
-            |
-            | Half day counts as:
-            | Present Days = 0.5
-            | Absent Days = 0.5
-            | Paid Days = 0.5
-            |
             */
 
             if (
@@ -2996,7 +3055,7 @@ class SalaryProcessingService
 
             /*
             |--------------------------------------------------------------------------
-            | Paid Leave
+            | Paid Leave / Weekly Off / Holiday
             |--------------------------------------------------------------------------
             */
 
@@ -3009,7 +3068,7 @@ class SalaryProcessingService
 
             /*
             |--------------------------------------------------------------------------
-            | Absent / Unpaid Leave
+            | Explicit Absent / Unpaid Leave
             |--------------------------------------------------------------------------
             */
 
@@ -3028,18 +3087,52 @@ class SalaryProcessingService
 
         /*
         |--------------------------------------------------------------------------
+        | Add Missing Attendance As Absent
+        |--------------------------------------------------------------------------
+        |
+        | If no attendance record exists for a calendar date,
+        | that date will be counted as absent.
+        |
+        */
+
+        $absentDays += $missingAttendanceDays;
+
+        /*
+        |--------------------------------------------------------------------------
         | Return Summary
         |--------------------------------------------------------------------------
         */
 
         return [
-            'total_working_days' => round($totalWorkingDays, 2),
+            'total_working_days' => round(
+                $totalCalendarDays,
+                2
+            ),
 
-            'present_days' => round($presentDays, 2),
+            'present_days' => round(
+                $presentDays,
+                2
+            ),
 
-            'absent_days' => round($absentDays, 2),
+            'absent_days' => round(
+                $absentDays,
+                2
+            ),
 
-            'paid_days' => round($paidDays, 2),
+            'leave_days' => round(
+                $leaveDays,
+                2
+            ),
+
+            'paid_days' => round(
+                $paidDays,
+                2
+            ),
+
+            'total_hours' => round(
+                $totalHours,
+                2
+            ),
         ];
     }
 
@@ -3049,7 +3142,6 @@ class SalaryProcessingService
     | GET WORKING SHEET SUMMARY
     |--------------------------------------------------------------------------
     */
-
     protected function getWorkingSheetSummary(
         int $driverId,
         Carbon $periodStart,
@@ -3074,6 +3166,7 @@ class SalaryProcessingService
             ->whereIn(
                 'status',
                 [
+                    // WorkingSheet::STATUS_SUBMITTED,
                     WorkingSheet::STATUS_APPROVED,
                     WorkingSheet::STATUS_COMPLETED,
                 ]
