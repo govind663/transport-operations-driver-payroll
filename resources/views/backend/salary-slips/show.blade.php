@@ -5,12 +5,12 @@
 @endsection
 
 @push('styles')
+
 <style>
     /* =========================================================
-       1. GLOBAL SALARY SLIP LAYOUT
-       SCREEN: FULL AVAILABLE WIDTH
+    1. GLOBAL SALARY SLIP LAYOUT
+    SCREEN: FULL AVAILABLE WIDTH
     ========================================================= */
-
     .salary-slip-page {
         width: 100%;
         color: #1e293b;
@@ -50,31 +50,40 @@
 
 
     /* =========================================================
-       2. COMPANY HEADER
+    2. PROFESSIONAL COMPANY HEADER
     ========================================================= */
 
     .salary-sheet-header {
-        padding-bottom: 18px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        align-items: center;
+        gap: 24px;
+        padding: 22px 24px;
         margin-bottom: 18px;
+        background: #ffffff;
         border-bottom: 3px solid #173b82;
+    }
+
+    /* COMPANY BRANDING */
+
+    .salary-sheet-header-left {
+        min-width: 0;
     }
 
     .salary-sheet-brand {
         display: flex;
-        align-items: center;
-        gap: 16px;
-        min-width: 0;
-    }
-
-    .salary-sheet-brand > div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
         min-width: 0;
     }
 
     .salary-sheet-logo {
         display: block;
-        width: 150px;
+        width: 175px;
         max-width: 100%;
-        max-height: 62px;
+        max-height: 72px;
+        margin-bottom: 9px;
         object-fit: contain;
         object-position: left center;
     }
@@ -85,6 +94,7 @@
         justify-content: center;
         min-width: 125px;
         min-height: 48px;
+        margin-bottom: 9px;
         padding: 5px 10px;
         border: 2px solid #173b82;
         border-radius: 4px;
@@ -104,66 +114,122 @@
     .salary-sheet-company-name {
         margin: 0 0 5px;
         color: #173b82;
-        font-size: 19px;
+        font-size: 17px;
         font-weight: 900;
-        letter-spacing: .4px;
+        letter-spacing: .6px;
         line-height: 1.3;
     }
 
     .salary-sheet-company-address {
+        max-width: 360px;
         color: #64748b;
         font-size: 10px;
+        font-weight: 500;
         line-height: 1.6;
+        letter-spacing: .15px;
         overflow-wrap: anywhere;
     }
 
-    .salary-sheet-title {
-        text-align: right;
+    /* DOCUMENT IDENTITY */
+
+    .salary-sheet-header-right {
+        display: flex;
+        justify-content: flex-end;
+        min-width: 0;
     }
 
-    .salary-sheet-title h2 {
+    .salary-sheet-document-card {
+        width: 100%;
+        max-width: 285px;
+        padding: 15px 17px;
+        text-align: right;
+        background: #f6f8fb;
+        border: 1px solid #dce3ed;
+        border-right: 4px solid #173b82;
+        border-radius: 5px;
+    }
+
+    .salary-sheet-document-label {
+        margin-bottom: 5px;
+        color: #64748b;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .salary-sheet-document-title {
         margin: 0;
         color: #172554;
-        font-size: 28px;
+        font-size: 25px;
         font-weight: 900;
-        letter-spacing: 1px;
-        line-height: 1.3;
+        letter-spacing: 1.2px;
+        line-height: 1.2;
     }
 
-    .salary-sheet-title small {
-        display: block;
+    .salary-sheet-document-subtitle {
         margin-top: 4px;
         color: #64748b;
         font-size: 10px;
+        font-weight: 500;
+    }
+
+    .salary-sheet-document-divider {
+        height: 1px;
+        margin: 11px 0 9px;
+        background: #dce3ed;
+    }
+
+    .salary-sheet-number-label {
+        margin-bottom: 4px;
+        color: #64748b;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.1px;
     }
 
     .salary-sheet-number {
         display: inline-block;
         max-width: 100%;
-        margin-top: 9px;
-        padding: 7px 12px;
+        margin-top: 0;
+        padding: 0;
         overflow-wrap: anywhere;
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
-        border-radius: 5px;
-        color: #1e40af;
-        font-size: 11px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        color: #173b82;
+        font-size: 13px;
         font-weight: 800;
+        letter-spacing: .4px;
+        line-height: 1.4;
     }
 
     .salary-sheet-copy {
-        display: block;
-        margin-top: 5px;
-        color: #94a3b8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 5px 10px;
+        background: #e8eef6;
+        border: 1px solid #d5dfec;
+        border-radius: 3px;
+        color: #173b82;
         font-size: 8px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: .7px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .salary-sheet-copy-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #2e7d5b;
     }
 
 
     /* =========================================================
-       3. SALARY PERIOD AND STATUS
+    3. SALARY PERIOD AND STATUS
     ========================================================= */
 
     .salary-sheet-meta {
@@ -219,7 +285,7 @@
 
 
     /* =========================================================
-       4. COMMON SECTION DESIGN
+    4. COMMON SECTION DESIGN
     ========================================================= */
 
     .salary-sheet-section {
@@ -255,7 +321,7 @@
 
 
     /* =========================================================
-       5. EMPLOYEE INFORMATION
+    5. EMPLOYEE INFORMATION
     ========================================================= */
 
     .salary-sheet-employee-grid {
@@ -278,7 +344,7 @@
 
 
     /* =========================================================
-       6. ATTENDANCE SUMMARY
+    6. ATTENDANCE SUMMARY
     ========================================================= */
 
     .salary-sheet-attendance-grid {
@@ -317,7 +383,7 @@
 
 
     /* =========================================================
-       7. EARNINGS AND DEDUCTIONS LAYOUT
+    7. EARNINGS AND DEDUCTIONS LAYOUT
     ========================================================= */
 
     .salary-sheet-financial-grid {
@@ -342,7 +408,7 @@
 
 
     /* =========================================================
-       8. FINANCIAL TABLES
+    8. FINANCIAL TABLES
     ========================================================= */
 
     .salary-sheet-table {
@@ -407,7 +473,7 @@
 
 
     /* =========================================================
-       9. NET PAYABLE AMOUNT
+    9. NET PAYABLE AMOUNT
     ========================================================= */
 
     .salary-sheet-net {
@@ -461,7 +527,7 @@
 
 
     /* =========================================================
-       10. PAYMENT INFORMATION
+    10. PAYMENT INFORMATION
     ========================================================= */
 
     .salary-sheet-payment-grid {
@@ -509,7 +575,7 @@
 
 
     /* =========================================================
-       11. SIGNATURE SECTION
+    11. SIGNATURE SECTION
     ========================================================= */
 
     .salary-sheet-signatures {
@@ -533,7 +599,7 @@
 
 
     /* =========================================================
-       12. DOCUMENT FOOTER
+    12. DOCUMENT FOOTER
     ========================================================= */
 
     .salary-sheet-footer {
@@ -554,10 +620,11 @@
 
 
     /* =========================================================
-       13. PDF MODE
-       Only activated while generating the PDF.
+    13. PDF MODE
+    Supports class on paper OR a parent element.
     ========================================================= */
 
+    .salary-slip-pdf-mode .salary-slip-paper,
     .salary-slip-paper.salary-slip-pdf-mode {
         width: 210mm !important;
         max-width: 210mm !important;
@@ -567,40 +634,75 @@
         border: 0 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
+        background: #ffffff !important;
     }
 
-    .salary-slip-pdf-mode .salary-slip-inner {
+    .salary-slip-pdf-mode .salary-slip-inner,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-slip-inner {
         width: 100% !important;
         padding: 12mm !important;
     }
 
-    .salary-slip-pdf-mode .salary-sheet-financial-grid {
+    /* HEADER */
+
+    .salary-slip-pdf-mode .salary-sheet-header,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-header {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) !important;
+        gap: 12px !important;
+        padding: 14px 16px !important;
+    }
+
+    .salary-slip-pdf-mode .salary-sheet-logo,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-logo {
+        width: 150px !important;
+        max-height: 58px !important;
+    }
+
+    .salary-slip-pdf-mode .salary-sheet-document-card,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-document-card {
+        max-width: 260px !important;
+        padding: 11px 13px !important;
+    }
+
+    .salary-slip-pdf-mode .salary-sheet-document-title,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-document-title {
+        font-size: 22px !important;
+    }
+
+    /* CONTENT GRIDS */
+
+    .salary-slip-pdf-mode .salary-sheet-financial-grid,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-financial-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
     }
 
-    .salary-slip-pdf-mode .salary-sheet-employee-grid {
+    .salary-slip-pdf-mode .salary-sheet-employee-grid,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-employee-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
 
-    .salary-slip-pdf-mode .salary-sheet-attendance-grid {
+    .salary-slip-pdf-mode .salary-sheet-attendance-grid,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-attendance-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
 
-    .salary-slip-pdf-mode .salary-sheet-payment-grid {
+    .salary-slip-pdf-mode .salary-sheet-payment-grid,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-payment-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
-    .salary-slip-pdf-mode .salary-sheet-signatures {
+    .salary-slip-pdf-mode .salary-sheet-signatures,
+    .salary-slip-paper.salary-slip-pdf-mode .salary-sheet-signatures {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
 
 
     /* =========================================================
-       14. TABLET RESPONSIVE
+    14. RESPONSIVE TABLET
     ========================================================= */
 
-    @media (max-width: 1100px) {
+    @media screen and (max-width: 1100px) {
 
         .salary-sheet-attendance-grid {
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -612,8 +714,7 @@
 
     }
 
-
-    @media (max-width: 991.98px) {
+    @media screen and (max-width: 991.98px) {
 
         .salary-slip-inner {
             padding: 22px;
@@ -631,13 +732,22 @@
 
 
     /* =========================================================
-       15. MOBILE RESPONSIVE
+    15. RESPONSIVE MOBILE
     ========================================================= */
 
-    @media (max-width: 767.98px) {
+    @media screen and (max-width: 767.98px) {
 
-        .salary-sheet-title {
-            margin-top: 16px;
+        .salary-sheet-header {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .salary-sheet-header-right {
+            justify-content: flex-start;
+        }
+
+        .salary-sheet-document-card {
+            max-width: 100%;
             text-align: left;
         }
 
@@ -659,21 +769,19 @@
 
     }
 
-
-    @media (max-width: 575.98px) {
+    @media screen and (max-width: 575.98px) {
 
         .salary-slip-inner {
             padding: 14px;
         }
 
-        .salary-sheet-brand {
-            align-items: flex-start;
-            gap: 8px;
+        .salary-sheet-header {
+            padding: 16px;
         }
 
         .salary-sheet-logo {
-            width: 105px;
-            max-height: 45px;
+            width: 125px;
+            max-height: 50px;
         }
 
         .salary-sheet-logo-fallback {
@@ -690,8 +798,8 @@
             font-size: 8px;
         }
 
-        .salary-sheet-title h2 {
-            font-size: 20px;
+        .salary-sheet-document-title {
+            font-size: 21px;
         }
 
         .salary-sheet-meta {
@@ -746,7 +854,7 @@
 
 
     /* =========================================================
-       16. PRINT SETTINGS - A4 PORTRAIT
+    16. PRINT SETTINGS - A4 PORTRAIT
     ========================================================= */
 
     @media print {
@@ -808,6 +916,26 @@
             visibility: hidden !important;
         }
 
+        .salary-sheet-header {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) !important;
+            gap: 12px !important;
+            padding: 14px 16px !important;
+        }
+
+        .salary-sheet-logo {
+            width: 150px !important;
+            max-height: 58px !important;
+        }
+
+        .salary-sheet-document-card {
+            max-width: 260px !important;
+            padding: 11px 13px !important;
+        }
+
+        .salary-sheet-document-title {
+            font-size: 22px !important;
+        }
+
         .salary-sheet-financial-grid {
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -850,18 +978,14 @@
             page-break-inside: avoid !important;
         }
 
-        .salary-sheet-logo {
-            max-height: 58px !important;
-        }
-
         * {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
 
     }
-
 </style>
+
 @endpush
 
 @section('content')
@@ -1046,9 +1170,8 @@
     <div class="pd-ltr-20 xs-pd-20-10">
 
         {{-- =========================================================
-             PAGE ACTIONS
+            PAGE ACTIONS
         ========================================================= --}}
-
         <div class="salary-slip-toolbar no-print">
 
             <div class="page-header mb-30">
@@ -1123,91 +1246,74 @@
 
         </div>
 
-
         {{-- =========================================================
-             PRINTABLE SALARY STATEMENT
-             SCREEN: FULL WIDTH
-             PRINT/PDF: A4 PORTRAIT
+            PRINTABLE SALARY STATEMENT
+            SCREEN: FULL WIDTH
+            PRINT/PDF: A4 PORTRAIT
         ========================================================= --}}
-
-        <div class="salary-slip-paper salary-sheet"
-             id="salarySlipDocument">
+        <div class="salary-slip-paper salary-sheet" id="salarySlipDocument">
 
             <div class="salary-slip-inner">
 
-
                 {{-- =====================================================
-                     COMPANY HEADER
+                    PROFESSIONAL COMPANY & EMPLOYEE-CENTRIC HEADER
                 ====================================================== --}}
-
                 <div class="salary-sheet-header">
 
-                    <div class="row align-items-center">
+                    {{-- COMPANY BRANDING --}}
+                    <div class="salary-sheet-header-left">
 
-                        <div class="col-7">
+                        <div class="salary-sheet-brand">
 
-                            <div class="salary-sheet-brand">
+                            <img
+                                src="{{ asset('backend/assets/img/logo/mastermind-logo.png') }}"
+                                alt="Mastermind Travels"
+                                class="salary-sheet-logo"
+                                data-no-optimize="1"
+                                loading="eager"
+                                onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+                            >
 
-                                <div>
+                            <span class="salary-sheet-logo-fallback" hidden>
+                                MASTERMIND
+                                <br>
+                                TRAVELS
+                            </span>
 
-                                    <img
-                                        src="{{ asset('backend/assets/img/logo/mastermind-logo.png') }}"
-                                        alt="Mastermind Travels"
-                                        class="salary-sheet-logo"
-                                        data-no-optimize="1"
-                                        loading="eager"
-                                        onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
-                                    >
+                            <div class="salary-sheet-company-details">
 
-                                    <span class="salary-sheet-logo-fallback" hidden>
-                                        MASTERMIND
-                                        <br>
-                                        TRAVELS
-                                    </span>
+                                <h3 class="salary-sheet-company-name">
+                                    MASTERMIND TRAVELS
+                                </h3>
 
-                                </div>
-
-                                <div>
-
-                                    <h3 class="salary-sheet-company-name">
-                                        MASTERMIND TRAVELS
-                                    </h3>
-
-                                    <div class="salary-sheet-company-address">
-                                        OM NIWAS, PLOT NO. 396, SECTOR 4,
-                                        GHANSOLI, NAVI MUMBAI - 400701
-                                    </div>
-
+                                <div class="salary-sheet-company-address">
+                                    OM NIWAS, PLOT NO. 396, SECTOR 4,
+                                    GHANSOLI, NAVI MUMBAI - 400701
                                 </div>
 
                             </div>
 
                         </div>
 
-                        <div class="col-5">
+                    </div>
 
-                            <div class="salary-sheet-title">
+                    {{-- SALARY SLIP DETAILS --}}
+                    <div class="salary-sheet-header-right">
 
-                                <h2>
-                                    SALARY SLIP
-                                </h2>
+                        <div class="salary-sheet-document-card">
 
-                                <small>
-                                    Official Salary Statement
-                                </small>
+                            <h2 class="salary-sheet-document-title">
+                                SALARY SLIP
+                            </h2>
 
-                                <div>
+                            <div class="salary-sheet-document-divider"></div>
 
-                                    <span class="salary-sheet-number">
-                                        {{ $slipNumber }}
-                                    </span>
+                            <div class="salary-sheet-number">
+                                {{ $slipNumber }}
+                            </div>
 
-                                </div>
-
-                                <span class="salary-sheet-copy">
-                                    Employee Copy
-                                </span>
-
+                            <div class="salary-sheet-copy">
+                                EMPLOYEE COPY
                             </div>
 
                         </div>
@@ -1216,11 +1322,9 @@
 
                 </div>
 
-
                 {{-- =====================================================
-                     SALARY PERIOD AND SLIP STATUS
+                    SALARY PERIOD AND SLIP STATUS
                 ====================================================== --}}
-
                 <div class="salary-sheet-meta">
 
                     <div class="salary-sheet-meta-item">
@@ -1273,9 +1377,8 @@
 
 
                 {{-- =====================================================
-                     EMPLOYEE INFORMATION
+                    EMPLOYEE INFORMATION
                 ====================================================== --}}
-
                 <section class="salary-sheet-section">
 
                     <div class="salary-sheet-section-title">
@@ -1340,11 +1443,9 @@
 
                 </section>
 
-
                 {{-- =====================================================
-                     ATTENDANCE SUMMARY
+                    ATTENDANCE SUMMARY
                 ====================================================== --}}
-
                 <section class="salary-sheet-section">
 
                     <div class="salary-sheet-section-title">
@@ -1433,16 +1534,12 @@
 
                 </section>
 
-
                 {{-- =====================================================
-                     EARNINGS AND DEDUCTIONS
+                    EARNINGS AND DEDUCTIONS
                 ====================================================== --}}
-
                 <div class="salary-sheet-financial-grid">
 
-
                     {{-- EARNINGS --}}
-
                     <div class="salary-sheet-financial-card">
 
                         <section class="salary-sheet-section">
@@ -1459,9 +1556,7 @@
 
                                         <tr>
 
-                                            <th>
-                                                Description
-                                            </th>
+                                            <th>Description</th>
 
                                             <th class="text-right">
                                                 Amount
@@ -1559,9 +1654,7 @@
 
                     </div>
 
-
                     {{-- DEDUCTIONS --}}
-
                     <div class="salary-sheet-financial-card">
 
                         <section class="salary-sheet-section">
@@ -1578,9 +1671,7 @@
 
                                         <tr>
 
-                                            <th>
-                                                Description
-                                            </th>
+                                            <th>Description</th>
 
                                             <th class="text-right">
                                                 Amount
@@ -1668,11 +1759,9 @@
 
                 </div>
 
-
                 {{-- =====================================================
-                     NET PAYABLE AMOUNT
+                    NET PAYABLE AMOUNT
                 ====================================================== --}}
-
                 <div class="salary-sheet-net">
 
                     <div class="row align-items-center">
@@ -1701,6 +1790,7 @@
 
                 </div>
 
+                {{-- AMOUNT IN WORDS --}}
                 <div class="salary-sheet-words">
 
                     <strong>Amount in Words:</strong>
@@ -1709,10 +1799,9 @@
 
                 </div>
 
-                                {{-- =====================================================
-                     PAYMENT INFORMATION
+                {{-- =====================================================
+                    PAYMENT INFORMATION
                 ====================================================== --}}
-
                 <section class="salary-sheet-section">
 
                     <div class="salary-sheet-section-title">
@@ -1789,11 +1878,9 @@
 
                 </section>
 
-
                 {{-- =====================================================
-                     SIGNATURE SECTION
+                    SIGNATURE SECTION
                 ====================================================== --}}
-
                 <div class="salary-sheet-signatures">
 
                     <div class="salary-sheet-signature">
@@ -1810,11 +1897,9 @@
 
                 </div>
 
-
                 {{-- =====================================================
-                     DOCUMENT FOOTER
+                    DOCUMENT FOOTER
                 ====================================================== --}}
-
                 <div class="salary-sheet-footer">
 
                     <strong>MASTERMIND TRAVELS</strong>
@@ -1848,8 +1933,9 @@
 ============================================================= --}}
 
 @push('scripts')
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 
 <script>
     /*
@@ -1865,7 +1951,7 @@
 
     /*
     |--------------------------------------------------------------------------
-    | DOWNLOAD SALARY SLIP PDF
+    | DOWNLOAD SINGLE-PAGE A4 PDF
     |--------------------------------------------------------------------------
     */
 
@@ -1886,7 +1972,7 @@
 
         /*
         |--------------------------------------------------------------------------
-        | RESTORE PDF BUTTON AND DOCUMENT LAYOUT
+        | RESTORE ORIGINAL STATE
         |--------------------------------------------------------------------------
         */
 
@@ -1904,17 +1990,25 @@
 
         /*
         |--------------------------------------------------------------------------
-        | PDF DOWNLOAD EVENT
+        | DOWNLOAD PDF EVENT
         |--------------------------------------------------------------------------
         */
 
-        downloadButton.addEventListener('click', function () {
+        downloadButton.addEventListener('click', async function () {
 
             if (typeof html2pdf === 'undefined') {
 
-                alert(
-                    'PDF library could not be loaded. Please try again.'
-                );
+                alert('PDF library could not be loaded. Please try again.');
+
+                return;
+            }
+
+            if (
+                !window.jspdf ||
+                typeof window.jspdf.jsPDF !== 'function'
+            ) {
+
+                alert('jsPDF library could not be loaded.');
 
                 return;
             }
@@ -1941,142 +2035,243 @@
             `;
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | TEMPORARILY APPLY A4 DOCUMENT LAYOUT
-            |--------------------------------------------------------------------------
-            | Screen layout remains full width.
-            | A4 layout is activated only for PDF generation.
-            */
+            try {
 
-            salarySlipDocument.classList.add(
-                'salary-slip-pdf-mode'
-            );
+                /*
+                |--------------------------------------------------------------------------
+                | APPLY A4 PDF LAYOUT
+                |--------------------------------------------------------------------------
+                */
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | FILE NAME DETAILS
-            |--------------------------------------------------------------------------
-            */
-
-            const driverCode = @json($driver->driver_code ?? 'driver');
-
-            const salaryPeriod = @json($salaryPeriod);
-
-            const slipNumber = @json($slipNumber);
+                salarySlipDocument.classList.add(
+                    'salary-slip-pdf-mode'
+                );
 
 
-            const safeDriverCode = String(driverCode)
-                .replace(/[^a-zA-Z0-9-_]/g, '-');
+                // Wait for browser layout update.
+                await new Promise(function (resolve) {
 
-            const safePeriod = String(salaryPeriod)
-                .replace(/[^a-zA-Z0-9-_]/g, '-');
+                    requestAnimationFrame(function () {
 
-            const safeSlipNumber = String(slipNumber)
-                .replace(/[^a-zA-Z0-9-_]/g, '-');
+                        requestAnimationFrame(resolve);
 
+                    });
 
-            const fileName =
-                `Salary-Slip-${safeDriverCode}-${safePeriod}-${safeSlipNumber}.pdf`;
+                });
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | PDF CONFIGURATION
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | WAIT FOR IMAGES
+                |--------------------------------------------------------------------------
+                */
 
-            const options = {
+                const images = Array.from(
+                    salarySlipDocument.querySelectorAll('img')
+                );
 
-                margin: 0,
+                await Promise.all(
 
-                filename: fileName,
+                    images.map(function (img) {
 
-                image: {
-                    type: 'jpeg',
-                    quality: 0.98
-                },
+                        if (img.complete) {
+                            return Promise.resolve();
+                        }
 
-                html2canvas: {
+                        return new Promise(function (resolve) {
 
-                    scale: 2,
+                            img.onload = resolve;
 
-                    useCORS: true,
+                            img.onerror = resolve;
 
-                    allowTaint: false,
+                        });
 
-                    backgroundColor: '#ffffff',
+                    })
 
-                    logging: false,
+                );
 
-                    scrollY: 0
 
-                },
+                /*
+                |--------------------------------------------------------------------------
+                | FILE NAME
+                |--------------------------------------------------------------------------
+                */
 
-                jsPDF: {
+                const driverCode = @json($driver->driver_code ?? 'driver');
+
+                const salaryPeriod = @json($salaryPeriod);
+
+                const slipNumber = @json($slipNumber);
+
+
+                const safeDriverCode = String(driverCode)
+                    .replace(/[^a-zA-Z0-9-_]/g, '-');
+
+                const safePeriod = String(salaryPeriod)
+                    .replace(/[^a-zA-Z0-9-_]/g, '-');
+
+                const safeSlipNumber = String(slipNumber)
+                    .replace(/[^a-zA-Z0-9-_]/g, '-');
+
+
+                const fileName =
+                    `Salary-Slip-${safeDriverCode}-${safePeriod}-${safeSlipNumber}.pdf`;
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | CAPTURE COMPLETE SALARY SLIP
+                |--------------------------------------------------------------------------
+                | Capture the complete document as one canvas.
+                | No automatic page breaks.
+                |--------------------------------------------------------------------------
+                */
+
+                const canvas = await html2pdf()
+
+                    .set({
+
+                        margin: 0,
+
+                        html2canvas: {
+
+                            scale: 2,
+
+                            useCORS: true,
+
+                            allowTaint: false,
+
+                            backgroundColor: '#ffffff',
+
+                            logging: false,
+
+                            scrollY: 0
+
+                        }
+
+                    })
+
+                    .from(salarySlipDocument)
+
+                    .toCanvas()
+
+                    .get('canvas');
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | A4 PAGE DIMENSIONS
+                |--------------------------------------------------------------------------
+                */
+
+                const A4_WIDTH = 210;
+
+                const A4_HEIGHT = 297;
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | AUTOMATIC COMPRESSION
+                |--------------------------------------------------------------------------
+                | Fit complete canvas inside one A4 page.
+                |--------------------------------------------------------------------------
+                */
+
+                const scale = Math.min(
+
+                    A4_WIDTH / canvas.width,
+
+                    A4_HEIGHT / canvas.height
+
+                );
+
+
+                const finalWidth = canvas.width * scale;
+
+                const finalHeight = canvas.height * scale;
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | CENTER CONTENT
+                |--------------------------------------------------------------------------
+                */
+
+                const positionX = (A4_WIDTH - finalWidth) / 2;
+
+                const positionY = (A4_HEIGHT - finalHeight) / 2;
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | CREATE EXACTLY ONE A4 PAGE
+                |--------------------------------------------------------------------------
+                */
+
+                const pdf = new window.jspdf.jsPDF({
+
+                    orientation: 'portrait',
 
                     unit: 'mm',
 
                     format: 'a4',
 
-                    orientation: 'portrait',
-
                     compress: true
 
-                },
-
-                pagebreak: {
-
-                    mode: ['css', 'legacy'],
-
-                    avoid: [
-                        '.salary-sheet-section',
-                        '.salary-sheet-meta',
-                        '.salary-sheet-net',
-                        '.salary-sheet-words',
-                        '.salary-sheet-signatures'
-                    ]
-
-                }
-
-            };
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | GENERATE AND DOWNLOAD PDF
-            |--------------------------------------------------------------------------
-            */
-
-            html2pdf()
-
-                .set(options)
-
-                .from(salarySlipDocument)
-
-                .save()
-
-                .then(function () {
-
-                    restorePdfState(originalButtonHtml);
-
-                })
-
-                .catch(function (error) {
-
-                    console.error(
-                        'Salary Slip PDF Error:',
-                        error
-                    );
-
-                    alert(
-                        'Unable to generate PDF. Please try again.'
-                    );
-
-                    restorePdfState(originalButtonHtml);
-
                 });
+
+
+                const imageData = canvas.toDataURL(
+
+                    'image/jpeg',
+
+                    0.95
+
+                );
+
+
+                pdf.addImage(
+
+                    imageData,
+
+                    'JPEG',
+
+                    positionX,
+
+                    positionY,
+
+                    finalWidth,
+
+                    finalHeight
+
+                );
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | DOWNLOAD SINGLE-PAGE PDF
+                |--------------------------------------------------------------------------
+                */
+
+                pdf.save(fileName);
+
+
+            } catch (error) {
+
+                console.error(
+                    'Salary Slip PDF Error:',
+                    error
+                );
+
+                alert(
+                    'Unable to generate PDF. Please try again.'
+                );
+
+            } finally {
+
+                restorePdfState(originalButtonHtml);
+
+            }
 
         });
 

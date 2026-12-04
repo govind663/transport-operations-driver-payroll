@@ -315,9 +315,9 @@
                                 Total KM
                             </th>
 
-                            {{-- Remarks --}}
+                            {{-- Route --}}
                             <th class="text-wrap">
-                                Remarks
+                                Route
                             </th>
 
                             {{-- Driver Allowance Total --}}
@@ -607,16 +607,16 @@
                                 --}}
 
                                 {{-- ========================================= --}}
-                                {{-- Remarks --}}
+                                {{-- Route --}}
                                 {{-- ========================================= --}}
                                 <td>
 
-                                    @if(!empty($dutySlip->remarks))
+                                    @if(!empty($dutySlip->root))
 
-                                        <span title="{{ $dutySlip->remarks }}">
+                                        <span title="{{ $dutySlip->root }}">
 
                                             {{ \Illuminate\Support\Str::limit(
-                                                $dutySlip->remarks,
+                                                $dutySlip->root,
                                                 40
                                             ) }}
 
